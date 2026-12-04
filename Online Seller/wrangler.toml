@@ -5,6 +5,6 @@ compatibility_date = "2026-12-02"
 [[d1_databases]]
 binding = "DB"
 database_name = "linli-market"
-database_id = "6b37512f-7fa4-491f-a721-9525419793f3"
+database_id = "3756a367-335f-42f2-8a25-1757d75f1f75"
 migrations_dir = "migrations"
 
