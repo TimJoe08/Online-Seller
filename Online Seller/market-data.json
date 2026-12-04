@@ -1,0 +1,133 @@
+{
+  "shops": [
+    {
+      "id": "shop-linli-01",
+      "slug": "linli-fresh",
+      "name": "小日子鲜选",
+      "tagline": "把今天的新鲜，送到家门口",
+      "address": "吉隆坡 · Mont Kiara",
+      "merchantName": "小日子鲜选店主",
+      "paymentQrDataUrl": "",
+      "products": [
+        {
+          "id": "p-avocado",
+          "name": "墨西哥牛油果",
+          "category": "水果",
+          "price": 12.9,
+          "unit": "2 粒",
+          "stock": 32,
+          "emoji": "🥑",
+          "image": "photo-1523049673857-eb18f1d7b578",
+          "description": "奶油般绵密，刚好成熟"
+        },
+        {
+          "id": "p-strawberry",
+          "name": "香甜草莓",
+          "category": "水果",
+          "price": 18.8,
+          "unit": "盒 / 250g",
+          "stock": 18,
+          "emoji": "🍓",
+          "image": "photo-1464965911861-746a04b4bca6",
+          "description": "颗颗鲜红，酸甜多汁"
+        },
+        {
+          "id": "p-tomato",
+          "name": "有机樱桃番茄",
+          "category": "蔬菜",
+          "price": 9.5,
+          "unit": "盒 / 300g",
+          "stock": 25,
+          "emoji": "🍅",
+          "image": "photo-1546094096-0df4bcaaa337",
+          "description": "自然种植，清甜爽口"
+        },
+        {
+          "id": "p-greens",
+          "name": "本地嫩菠菜",
+          "category": "蔬菜",
+          "price": 6.8,
+          "unit": "把",
+          "stock": 40,
+          "emoji": "🥬",
+          "image": "photo-1576045057995-568f588f82fb",
+          "description": "清晨采摘，翠绿鲜嫩"
+        },
+        {
+          "id": "p-milk",
+          "name": "鲜牛乳",
+          "category": "乳品",
+          "price": 14.9,
+          "unit": "瓶 / 1L",
+          "stock": 20,
+          "emoji": "🥛",
+          "image": "photo-1563636619-e9143da7973b",
+          "description": "醇厚香浓，每日冷藏"
+        },
+        {
+          "id": "p-eggs",
+          "name": "自由放养鸡蛋",
+          "category": "乳品",
+          "price": 13.5,
+          "unit": "盒 / 10 枚",
+          "stock": 16,
+          "emoji": "🥚",
+          "image": "photo-1506976785307-8732e854ad03",
+          "description": "谷物喂养，营养好蛋"
+        },
+        {
+          "id": "p-bread",
+          "name": "手作酸种面包",
+          "category": "烘焙",
+          "price": 16.0,
+          "unit": "条",
+          "stock": 12,
+          "emoji": "🍞",
+          "image": "photo-1585478259715-876acc5be8eb",
+          "description": "每日现烤，外脆内软"
+        },
+        {
+          "id": "p-orange",
+          "name": "新奇士橙",
+          "category": "水果",
+          "price": 10.8,
+          "unit": "袋 / 4 粒",
+          "stock": 28,
+          "emoji": "🍊",
+          "image": "photo-1547514701-42782101795e",
+          "description": "阳光甜橙，清新多汁"
+        }
+      ],
+      "demoAccount": true
+    },
+    {
+      "id": "shop-a5405a7825a2",
+      "slug": "store-becccde7a9",
+      "name": "韩牛肉",
+      "tagline": "欢迎来到我的店铺",
+      "address": "崇州",
+      "merchantName": "韩牛肉",
+      "paymentQrDataUrl": "",
+      "wechatWebhook": "",
+      "merchantUsername": "18884798872",
+      "passwordSalt": "4528c77a13bb7c24efdcdf16a0cdd842",
+      "passwordHash": "4e5332280b057447ebb0f930af60b94b53e5e14efcfed64db2519e4ad693a513",
+      "products": [
+        {
+          "id": "p-97aa81d461",
+          "name": "牛肉",
+          "category": "肉",
+          "price": 18.0,
+          "unit": "件",
+          "stock": 10,
+          "emoji": "🥩",
+          "image": "",
+          "imageUrl": "/uploads/0840e9aa7ea1f2198bcd9f96.jpg",
+          "description": "",
+          "active": true
+        }
+      ]
+    }
+  ],
+  "orders": []
+}

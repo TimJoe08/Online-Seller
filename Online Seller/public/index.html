@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7f8f4" />
+  <title>小日子鲜选 · 把新鲜送到家</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/notifications.css" />
+</head>
+<body>
+  <div id="store-app">
+    <header class="topbar">
+      <a class="brand" href="#" id="home-link" aria-label="小日子鲜选首页">
+        <span class="brand-mark">日</span>
+        <span class="brand-copy"><b id="brand-name">小日子鲜选</b><small>GOOD DAY, GOOD FOOD</small></span>
+      </a>
+      <div class="delivery-note"><span class="pin">⌖</span><span><small>店铺区域</small><b id="store-location-label">吉隆坡 · 查看配送范围</b></span><span class="chevron">⌄</span></div>
+      <div class="top-actions"><button class="text-button" id="merchant-entry">商家入口 <span>↗</span></button><button class="cart-top" id="cart-top"><span class="cart-icon">▱</span><span>购物袋</span><b class="cart-count" id="cart-count">0</b></button></div>
+    </header>
+
+    <main id="storefront">
+      <section class="hero wrap">
+        <div class="hero-copy"><span class="eyebrow"><i></i> 今天的新鲜 · 刚刚到店</span><h1>把今天的新鲜<br><em>送到家门口。</em></h1><p>本地好店精选，蔬果、乳品与每日烘焙。<br class="desktop-only">挑好喜欢的，我们替你打包。</p><a href="#products" class="hero-cta">逛逛今日好物 <span>↘</span></a><div class="hero-trust"><span class="avatar-stack"><i>🥑</i><i>🍓</i><i>🥖</i></span><span>每天新鲜补货 <b>·</b> 小店直送</span></div></div>
+        <div class="hero-art"><div class="sun-disc"></div><div class="hero-photo"><img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1100&q=85" alt="新鲜蔬果" onerror="this.style.display='none'"></div><div class="hero-label"><span>MARKET<br>FRESH</span><b>✳</b></div><div class="floating-note"><span class="note-icon">✦</span><span><b>新鲜到店</b><small>每天早上 8:00</small></span></div><span class="hero-scribble">good things<br>grow here</span></div>
+      </section>
+
+      <section class="benefits wrap"><div><span class="benefit-icon green">✳</span><span><b>每日新鲜到店</b><small>小批量上新，好品质看得见</small></span></div><div><span class="benefit-icon peach">⌂</span><span><b>邻里用心挑选</b><small>来自你身边值得信赖的小店</small></span></div><div><span class="benefit-icon blue">♡</span><span><b>简单安心下单</b><small>选好商品，直接送到家门口</small></span></div></section>
+
+      <section class="shop-section wrap" id="products">
+        <div class="section-heading"><div><span class="eyebrow">THE GOOD STUFF</span><h2>今天想吃点什么？</h2><p>好食材，让每一餐都更有滋味。</p></div><button class="view-all" id="view-all">查看全部 <span>→</span></button></div>
+        <div class="category-tabs" id="category-tabs"></div>
+        <div class="product-layout"><div class="product-grid" id="product-grid"></div><aside class="cart-panel" id="cart-panel"><div class="cart-panel-head"><div><span class="eyebrow">YOUR BASKET</span><h3>我的购物袋 <span id="panel-count">(0)</span></h3></div><span class="basket-illustration">🧺</span></div><div class="cart-lines" id="cart-lines"></div><div class="empty-cart" id="empty-cart"><span>🥬</span><b>购物袋还是空的</b><small>加几样新鲜好物吧</small></div><div class="cart-summary hidden" id="cart-summary"><div class="summary-line"><span>商品小计</span><b id="subtotal">¥0.00</b></div><div class="summary-line muted"><span>配送</span><span>由商家确认</span></div><div class="summary-total"><span>合计</span><b id="cart-total">¥0.00</b></div><button class="checkout-button" id="checkout-button">去结账 <span>→</span></button><div class="secure-note">⌑ 商家直接收款 · 订单由店主配送</div></div></aside></div>
+      </section>
+
+      <section class="bottom-promo wrap"><div><span class="eyebrow">A LITTLE NOTE</span><h2>好好吃饭，<em>好好生活。</em></h2><p>每份订单都由店主认真打包，感谢你支持身边的小店。</p></div><div class="promo-mark">日<span>☼</span></div></section>
+      <footer class="footer wrap"><a class="brand small-brand" href="#"><span class="brand-mark">日</span><span class="brand-copy"><b>小日子鲜选</b><small>GOOD DAY, GOOD FOOD</small></span></a><span>© 2026 小日子鲜选 · 为邻里的一餐用心</span><button id="footer-admin">商家管理</button></footer>
+    </main>
+
+    <main class="admin-shell hidden" id="admin-shell">
+      <section class="login-screen hidden" id="login-screen"><div class="login-art"><div class="login-stamp">日</div><span>GOOD FOOD<br>GOOD DAY</span><div class="login-fruit">🥑　🍓　🥬</div></div><div class="login-form-wrap"><button class="back-store" id="back-store">← 返回店铺</button><div class="login-form" id="login-panel"><span class="eyebrow">MERCHANT PORTAL</span><h1>欢迎回来。</h1><p>登录后管理你的店铺与订单。</p><form id="login-form"><label>商家账号<input name="username" autocomplete="username" placeholder="请输入商家账号" required></label><label>登录密码<input name="password" type="password" autocomplete="current-password" placeholder="请输入密码" required></label><button class="primary-button" type="submit">登录商家后台 <span>→</span></button><div class="form-error" id="login-error"></div><button type="button" class="auth-switch" id="show-register">首次开店？注册商家账号</button></form></div><div class="login-form hidden" id="register-panel"><span class="eyebrow">OPEN YOUR STORE</span><h1>开设新店铺。</h1><p>注册后即可上架商品，获得专属店铺二维码。</p><form id="register-form"><label>店铺名称<input name="shopName" autocomplete="organization" placeholder="例如：阳光社区超市" required maxlength="80"></label><label>所在区域<input name="address" placeholder="城市或配送区域（可选）" maxlength="120"></label><label>商家账号<input name="username" autocomplete="username" placeholder="4–32 位字母、数字或 _ -" required minlength="4" maxlength="32" pattern="[A-Za-z0-9_-]{4,32}"></label><label>登录密码<input name="password" type="password" autocomplete="new-password" placeholder="至少 8 位" required minlength="8"></label><label>确认密码<input name="passwordConfirm" type="password" autocomplete="new-password" placeholder="再次输入密码" required minlength="8"></label><div class="form-error" id="register-error"></div><button class="primary-button" type="submit">创建店铺账号 <span>→</span></button><button type="button" class="auth-switch" id="show-login">已有账号？返回登录</button></form></div></div></section>
+      <section class="dashboard hidden" id="dashboard">
+        <aside class="admin-sidebar"><a class="brand" href="#"><span class="brand-mark">日</span><span class="brand-copy"><b id="admin-brand-name">小日子鲜选</b><small>MERCHANT STUDIO</small></span></a><div class="store-switch"><span class="store-avatar">日</span><span><b id="sidebar-shop-name">小日子鲜选</b><small>店铺管理</small></span><span class="chevron">⌄</span></div><nav class="side-nav"><small>工作台</small><button data-page="overview" class="active"><i>▦</i>经营概览</button><button data-page="orders"><i>▤</i>订单管理 <span class="nav-badge" id="pending-badge">0</span></button><button data-page="products"><i>◈</i>商品管理</button><small class="nav-spacer">店铺</small><button data-page="store"><i>⌑</i>店铺二维码</button></nav><div class="sidebar-bottom"><div class="support-card"><span>✳</span><b>把小店经营得更好</b><small>店铺信息和商品随时可更新</small></div><button class="sidebar-logout" id="logout-button"><span>↪</span>退出登录</button></div></aside>
+        <div class="admin-main"><header class="admin-topbar"><div><button class="mobile-back" id="mobile-back" aria-label="打开后台导航">☰</button><span class="admin-breadcrumb">小日子鲜选 <b>/</b> <span id="crumb-page">经营概览</span></span></div><div class="admin-top-right"><span class="demo-pill"><i></i>演示环境</span><button class="store-preview" id="preview-store">查看店铺 ↗</button><span class="user-avatar">日</span></div></header><div class="admin-content" id="admin-content"></div></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modal-backdrop"><section class="modal" id="modal" role="dialog" aria-modal="true"></section></div>
+  <div class="toast" id="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

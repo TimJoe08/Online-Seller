@@ -1,0 +1,10 @@
+name = "linli-fresh-market"
+pages_build_output_dir = "./public"
+compatibility_date = "2026-12-02"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "linli-market"
+database_id = "6b37512f-7fa4-491f-a721-9525419793f3"
+migrations_dir = "migrations"
+
