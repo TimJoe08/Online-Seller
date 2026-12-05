@@ -230,17 +230,18 @@ function orderCard(order) {
   return `<article class="order-card" data-payment="${order.paymentStatus}"><div class="order-card-top"><div><span class="order-number">${escapeHtml(order.id)}</span><span class="order-time">${dateText(order.createdAt)}</span></div><span class="status ${cls}">${label}</span></div><div class="order-card-body"><div class="order-customer"><b>${escapeHtml(order.customerName)} <small>${escapeHtml(order.guest)}</small></b><span>☎ ${escapeHtml(order.phone)}</span><span>⌖ ${escapeHtml(order.address)}</span></div><div class="order-items">${order.items.map(item => `<div><span>${escapeHtml(item.emoji)} ${escapeHtml(item.name)} × ${item.quantity}</span><b>${money(item.lineTotal)}</b></div>`).join('')}</div></div><div class="order-card-bottom"><span>${order.items.length} 种商品 · ${order.paymentStatus === 'awaiting_transfer' ? '新订单，请核对收款账户' : order.paymentStatus === 'awaiting_confirmation' ? '顾客报告已转账，请核对到账' : '已确认收款'}</span><b>订单合计 ${money(order.total)}</b>${canConfirm ? `<button class="primary-button tiny" data-order-action="confirm-payment" data-id="${order.id}">确认已收款</button>` : ''}${canShip ? `<button class="primary-button tiny" data-order-action="ship" data-id="${order.id}">标记已发货</button>` : ''}</div></article>`;
 }
 
+    
 function productsMarkup() {
   const products = state.adminProducts;
-  const normalProducts = products.filter(p => p.isArchived !== 1);
-  const archivedProducts = products.filter(p => p.isArchived === 1);
+  const normalProducts = products.filter(p => Number(p.isArchived || 0) === 0);
+  const archivedProducts = products.filter(p => Number(p.isArchived || 0) === 1);
 
   return `
     <div class="page-heading">
       <div>
         <span class="eyebrow">YOUR CATALOG</span>
         <h1>商品管理</h1>
-        <p>把好商品、价格和库存更新到店铺。</p>
+        <p>管理商品、库存、上下架和归档。</p>
       </div>
       <button class="primary-button compact" id="add-product">＋ 添加商品</button>
     </div>
@@ -253,15 +254,15 @@ function productsMarkup() {
     </div>
 
     <div class="admin-product-grid">
-      ${products.map(p => {
+      ${products.length ? products.map(p => {
         const image = imageFor(p);
-        const archived = p.isArchived === 1;
+        const archived = Number(p.isArchived || 0) === 1;
 
         return `
           <article class="admin-product-card">
             <div class="admin-product-image ${image ? '' : 'no-image'}">
-              ${image ? `<img src="${image}" alt="" onerror="this.remove();this.parentElement.classList.add('no-image')">` : ''}
-              <span>${escapeHtml(p.emoji)}</span>
+              ${image ? `<img src="${image}" alt="">` : ''}
+              <span>${escapeHtml(p.emoji || '🛍️')}</span>
               <span class="product-state ${archived || p.active === false ? 'off' : ''}">
                 ${archived ? '已归档' : p.active === false ? '已下架' : '在售'}
               </span>
@@ -271,24 +272,33 @@ function productsMarkup() {
               <span class="product-category">
                 ${escapeHtml(p.category)} · 库存 ${p.stock}
               </span>
-
               <h3>${escapeHtml(p.name)}</h3>
               <p>${escapeHtml(p.description || p.unit)}</p>
 
               <div class="admin-product-bottom">
                 <b>${money(p.price)} <small>/ ${escapeHtml(p.unit)}</small></b>
-                <span style="color:red;font-size:16px;">按钮测试</span>
 
                 <div>
-                 <button class="icon-action" data-edit-product="${p.id}">✎</button>
-<button class="icon-action" data-toggle-product="${p.id}">⊖</button>
-<button class="icon-action" data-delete-product="${p.id}">🗑</button>
+                  ${archived
+                    ? `<button class="icon-action" data-restore-product="${p.id}" title="恢复商品">↶</button>`
+                    : `
+                      <button class="icon-action" data-edit-product="${p.id}" title="编辑商品">✎</button>
+                      <button class="icon-action" data-toggle-product="${p.id}" title="上下架">${p.active === false ? '↥' : '⊖'}</button>
+                      <button class="icon-action" data-delete-product="${p.id}" title="归档商品">🗑</button>
+                    `
+                  }
                 </div>
               </div>
             </div>
           </article>
         `;
-      }).join('')}
+      }).join('') : `
+        <div class="admin-empty">
+          <span>🧺</span>
+          <b>还没有商品</b>
+          <small>点击添加商品，开始经营店铺。</small>
+        </div>
+      `}
     </div>
   `;
 }
