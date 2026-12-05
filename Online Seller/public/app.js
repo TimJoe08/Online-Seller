@@ -482,7 +482,24 @@ function openBulkProductEditor() {
       >
 
       <div id="bulk-product-list"></div>
+      <div id="bulk-progress-area" style="display:none;margin-top:20px;">
+  <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+    <b>上传进度</b>
+    <span id="bulk-progress-text">0 / 0</span>
+  </div>
 
+  <div style="height:10px;background:#e8efe9;border-radius:20px;overflow:hidden;">
+    <div id="bulk-progress-bar"
+      style="width:0%;height:100%;background:#278052;border-radius:20px;transition:width .3s;">
+    </div>
+  </div>
+
+  <div style="display:flex;justify-content:space-between;margin-top:12px;font-size:13px;">
+    <span>成功：<b id="bulk-success-count">0</b></span>
+    <span>失败：<b id="bulk-failed-count">0</b></span>
+    <span>待上传：<b id="bulk-pending-count">0</b></span>
+  </div>
+</div>
       <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:20px;">
         <button type="button" class="secondary-button" id="cancel-bulk-upload">取消</button>
         <button type="button" class="primary-button" id="submit-bulk-upload">开始上传</button>
