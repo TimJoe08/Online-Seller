@@ -333,6 +333,52 @@ function wireAdminActions() {
     try { await api(`/api/admin/products/${product.id}`, { method: 'PATCH', body: JSON.stringify({ active: product.active === false }) }); await loadAdminData(); renderAdminPage(); toast(product.active === false ? '商品已上架' : '商品已下架'); }
     catch (error) { toast(error.message); }
   }));
+// 归档商品
+$$('[data-delete-product]').forEach(button => button.addEventListener('click', async () => {
+  const product = state.adminProducts.find(
+    p => p.id === button.dataset.deleteProduct
+  );
+
+  if (!product) return;
+
+  if (!confirm(`确定要归档「${product.name}」吗？`)) return;
+
+  try {
+    await api(`/api/admin/products/${product.id}`, {
+      method: 'DELETE'
+    });
+
+    await loadAdminData();
+    renderAdminPage();
+    toast('商品已归档');
+  } catch (error) {
+    toast(error.message);
+  }
+}));
+
+// 恢复商品
+$$('[data-restore-product]').forEach(button => button.addEventListener('click', async () => {
+  const product = state.adminProducts.find(
+    p => p.id === button.dataset.restoreProduct
+  );
+
+  if (!product) return;
+
+  if (!confirm(`确定要恢复「${product.name}」吗？`)) return;
+
+  try {
+    await api(`/api/admin/products/${product.id}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ isArchived: 0 })
+    });
+
+    await loadAdminData();
+    renderAdminPage();
+    toast('商品已恢复');
+  } catch (error) {
+    toast(error.message);
+  }
+}));
   $('#shop-form')?.addEventListener('submit', async event => {
     event.preventDefault(); const data = Object.fromEntries(new FormData(event.currentTarget).entries());
     try { const result = await api('/api/admin/shop', { method: 'PATCH', body: JSON.stringify(data) }); state.shop = { ...state.shop, ...result.shop }; $('#brand-name').textContent = state.shop.name; renderAdminPage(); toast('店铺资料已保存'); }
