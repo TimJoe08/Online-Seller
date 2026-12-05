@@ -30,6 +30,7 @@ function publicProduct(row) {
     unit: row.unit, stock: Number(row.stock), emoji: row.emoji,
     image: row.image, imageUrl: row.imageUrl, description: row.description,
     active: Boolean(row.active)
+    isArchived: Number(row.isArchived || 0)
   };
 }
 
