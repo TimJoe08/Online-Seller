@@ -162,8 +162,8 @@ async function refreshStore() {
   $('#admin-brand-name').textContent = shop.name;
   $('#sidebar-shop-name').textContent = shop.name;
   $('#store-location-label').textContent = shop.address || '配送区域待设置';
-  $('#storefront .hero-copy > p').innerHTML = `${escapeHtml(shop.tagline || '把新鲜送到家门口')}<br class="desktop-only">挑好喜欢的，我们替你打包。`;
-  $('#storefront h1').innerHTML = `把今天的新鲜<br><em>送到家门口。</em>`;
+  $('#storefront .hero-copy > p').innerHTML = `${escapeHtml(shop.tagline || '把最好的送到家门口')}<br class="desktop-only">挑好您喜欢的，我们替你打包。`;
+  $('#storefront h1').innerHTML = `把今天的每一份商品<br><em>送到家门口。</em>`;
   renderCategories(); renderProducts(); renderCart();
 }
 
