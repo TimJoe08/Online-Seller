@@ -53,3 +53,33 @@
 .product-card .product-image .quick-add {
     z-index: 3 !important;
 }
+/* 修复商品管理卡片按钮显示 */
+.admin-product-bottom {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 10px !important;
+  overflow: visible !important;
+}
+
+.admin-product-bottom > div {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.admin-product-bottom .icon-action {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  cursor: pointer !important;
+  position: relative !important;
+  z-index: 10 !important;
+}
