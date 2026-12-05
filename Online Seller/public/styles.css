@@ -10,3 +10,17 @@
     object-fit: contain !important;
 }
 
+.product-image {
+    position: relative;
+    height: 153px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.product-info {
+    position: relative;
+    display: block;
+    width: 100%;
+    clear: both;
+}
+
