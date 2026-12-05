@@ -277,6 +277,7 @@ function productsMarkup() {
 
               <div class="admin-product-bottom">
                 <b>${money(p.price)} <small>/ ${escapeHtml(p.unit)}</small></b>
+                <span style="color:red;font-size:16px;">按钮测试</span>
 
                 <div>
                  <button class="icon-action" data-edit-product="${p.id}">✎</button>
