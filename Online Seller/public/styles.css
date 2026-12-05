@@ -83,3 +83,117 @@
   position: relative !important;
   z-index: 10 !important;
 }
+
+/* ===== 批量上传窗口美化 ===== */
+
+.bulk-upload-card {
+  width: 94% !important;
+  max-width: 900px !important;
+  max-height: 90vh !important;
+  overflow-y: auto !important;
+  padding: 28px !important;
+  border-radius: 20px !important;
+}
+
+#bulk-product-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.bulk-product-card {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 20px;
+  padding: 20px;
+  border: 1px solid #dce9df;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.bulk-product-card h3 {
+  margin: 0 0 12px;
+  color: #236b49;
+}
+
+.bulk-product-card > img {
+  width: 140px !important;
+  height: 140px !important;
+  object-fit: cover;
+  border-radius: 12px;
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.bulk-product-card > p {
+  grid-column: 1;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  color: #78877d;
+}
+
+.bulk-product-card label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #40564a;
+}
+
+.bulk-product-card input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 11px 12px;
+  border: 1px solid #dce5de;
+  border-radius: 9px;
+  background: #f9fbf9;
+  font-size: 14px;
+}
+
+.bulk-product-card input:focus {
+  outline: none;
+  border-color: #31845b;
+  background: #fff;
+}
+
+.bulk-product-card .form-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.bulk-product-card > label {
+  grid-column: 2;
+}
+
+.bulk-product-card small {
+  grid-column: 2;
+  color: #31845b;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .bulk-upload-card {
+    padding: 16px !important;
+  }
+
+  .bulk-product-card {
+    grid-template-columns: 1fr;
+    padding: 14px;
+  }
+
+  .bulk-product-card > img,
+  .bulk-product-card > p,
+  .bulk-product-card > label,
+  .bulk-product-card small {
+    grid-column: 1;
+  }
+
+  .bulk-product-card .form-two-col {
+    grid-template-columns: 1fr;
+  }
+}
