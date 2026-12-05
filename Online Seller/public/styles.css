@@ -34,3 +34,14 @@
     border-top: 1px solid rgba(255, 255, 255, 0.3);
     padding: 13px 13px 15px;
 }
+/* 商品图片完整显示，不裁切原图 */
+.product-image {
+    background: #f7f7f4 !important;
+}
+
+.product-image img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+}
