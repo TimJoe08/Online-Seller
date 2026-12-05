@@ -460,12 +460,13 @@ function openProductEditor(product = null) {
     } catch (error) { toast(error.message); button.disabled = false; }
   });
 }
+
 function openBulkProductEditor() {
   const modal = document.createElement('div');
   modal.className = 'modal-backdrop';
 
   modal.innerHTML = `
-    <div class="modal-card" style="max-width:850px;width:95%;">
+    <div class="modal-card" style="max-width:850px;width:95%;max-height:90vh;overflow-y:auto;">
       <div class="modal-header">
         <h2>批量上传商品</h2>
         <button type="button" class="icon-action" id="close-bulk-upload">✕</button>
@@ -486,6 +487,8 @@ function openBulkProductEditor() {
         <button type="button" class="secondary-button" id="cancel-bulk-upload">取消</button>
         <button type="button" class="primary-button" id="submit-bulk-upload">开始上传</button>
       </div>
+
+      <p id="bulk-upload-status"></p>
     </div>
   `;
 
@@ -496,16 +499,23 @@ function openBulkProductEditor() {
   modal.querySelector('#close-bulk-upload').onclick = close;
   modal.querySelector('#cancel-bulk-upload').onclick = close;
 
-  modal.querySelector('#bulk-product-images').onchange = function () {
-    const files = Array.from(this.files || []);
+  let files = [];
+  const uploaded = new Set();
 
-    if (files.length > 5) {
+  const list = modal.querySelector('#bulk-product-list');
+  const submitButton = modal.querySelector('#submit-bulk-upload');
+  const status = modal.querySelector('#bulk-upload-status');
+
+  modal.querySelector('#bulk-product-images').onchange = function () {
+    const selected = Array.from(this.files || []);
+
+    if (selected.length > 5) {
       alert('一次最多选择5张图片');
       this.value = '';
       return;
     }
 
-    for (const file of files) {
+    for (const file of selected) {
       if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) {
         alert('只支持 PNG、JPG、WebP 图片');
         this.value = '';
@@ -519,23 +529,148 @@ function openBulkProductEditor() {
       }
     }
 
-    const list = modal.querySelector('#bulk-product-list');
+    files = selected;
+    uploaded.clear();
 
     list.innerHTML = files.map((file, index) => `
-      <div style="border:1px solid #ddd;padding:12px;margin-top:12px;border-radius:10px;">
-        <b>商品 ${index + 1}：${escapeHtml(file.name)}</b>
-        <p>图片已选择，商品资料填写功能下一步添加。</p>
+      <div style="border:1px solid #ddd;padding:14px;margin-top:14px;border-radius:12px;">
+        <h3>商品 ${index + 1}</h3>
+
+        <img
+          src="${URL.createObjectURL(file)}"
+          alt="商品预览"
+          style="width:100px;height:100px;object-fit:cover;border-radius:8px;"
+        >
+
+        <p>${escapeHtml(file.name)}</p>
+
+        <label>商品名称
+          <input data-field="name" data-index="${index}" required maxlength="80"
+            placeholder="例如：本地嫩菠菜">
+        </label>
+
+        <div class="form-two-col">
+          <label>商品分类
+            <input data-field="category" data-index="${index}" value="蔬菜" maxlength="30">
+          </label>
+
+          <label>单位
+            <input data-field="unit" data-index="${index}" value="件" maxlength="30">
+          </label>
+        </div>
+
+        <div class="form-two-col">
+          <label>价格（RM）
+            <input data-field="price" data-index="${index}"
+              type="number" min="0.01" step="0.01" required placeholder="0.00">
+          </label>
+
+          <label>库存数量
+            <input data-field="stock" data-index="${index}"
+              type="number" min="0" step="1" value="10">
+          </label>
+        </div>
+
+        <div class="form-two-col">
+          <label>商品 Emoji
+            <input data-field="emoji" data-index="${index}" value="🥬" maxlength="8">
+          </label>
+
+          <label>商品简介
+            <input data-field="description" data-index="${index}"
+              maxlength="120" placeholder="简单介绍商品">
+          </label>
+        </div>
+
+        <small id="bulk-item-status-${index}">等待上传</small>
       </div>
     `).join('');
   };
 
-  modal.querySelector('#submit-bulk-upload').onclick = () => {
-    alert('批量上传表单还在开发中，请稍等下一步。');
+  submitButton.onclick = async () => {
+    if (!files.length) {
+      return alert('请先选择商品图片');
+    }
+
+    submitButton.disabled = true;
+
+    let success = uploaded.size;
+    let failed = 0;
+
+    for (let index = 0; index < files.length; index++) {
+      if (uploaded.has(index)) continue;
+
+      const getValue = field =>
+        modal.querySelector(`[data-field="${field}"][data-index="${index}"]`).value.trim();
+
+      const name = getValue('name');
+      const price = Number(getValue('price'));
+      const stock = Number(getValue('stock'));
+
+      if (!name || !Number.isFinite(price) || price <= 0 ||
+          !Number.isInteger(stock) || stock < 0) {
+        modal.querySelector(`#bulk-item-status-${index}`).textContent =
+          '失败：请检查商品名称、价格和库存';
+        failed++;
+        continue;
+      }
+
+      try {
+        modal.querySelector(`#bulk-item-status-${index}`).textContent = '正在上传...';
+
+        const data = {
+          name,
+          category: getValue('category') || '其他',
+          unit: getValue('unit') || '件',
+          price,
+          stock,
+          emoji: getValue('emoji') || '🛍️',
+          description: getValue('description'),
+          imageDataUrl: await fileToDataUrl(files[index])
+        };
+
+        // 预先检查请求体，避免超过后端限制
+        if (JSON.stringify(data).length > 950000) {
+          throw new Error('图片数据太大，请压缩图片后重试');
+        }
+
+        await api('/api/admin/products', {
+          method: 'POST',
+          body: JSON.stringify(data)
+        });
+
+        uploaded.add(index);
+        success++;
+
+        modal.querySelector(`#bulk-item-status-${index}`).textContent = '✓ 上传成功';
+      } catch (error) {
+        failed++;
+        modal.querySelector(`#bulk-item-status-${index}`).textContent =
+          `上传失败：${error.message}`;
+      }
+    }
+
+    status.textContent = `本次成功 ${success} 个，失败 ${failed} 个。`;
+
+    try {
+      await loadAdminData();
+      renderAdminPage();
+    } catch (error) {
+      toast('商品上传结果已处理，但刷新列表失败，请重新进入商品管理');
+    }
+
+    if (uploaded.size === files.length) {
+      toast(`批量上传完成，共 ${success} 个商品`);
+      close();
+    } else {
+      toast(`上传完成，成功 ${success} 个，失败 ${failed} 个`);
+    }
+
+    submitButton.disabled = false;
   };
 }
-function fileToDataUrl(file) {
-  return new Promise((resolve, reject) => { const reader = new FileReader(); reader.onload = () => resolve(reader.result); reader.onerror = () => reject(new Error('图片读取失败')); reader.readAsDataURL(file); });
-}
+
+
 
 $('#category-tabs').addEventListener('click', event => {
   const button = event.target.closest('[data-category]'); if (!button) return;
