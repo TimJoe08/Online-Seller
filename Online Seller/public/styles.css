@@ -45,4 +45,11 @@
     object-fit: contain !important;
     object-position: center !important; 
 }
+/* 让商品卡片的加号按钮显示在磨砂栏上方 */
+.product-card .product-image {
+    z-index: auto !important;
+}
 
+.product-card .product-image .quick-add {
+    z-index: 3 !important;
+}
