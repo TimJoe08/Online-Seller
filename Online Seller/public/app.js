@@ -522,7 +522,30 @@ function openBulkProductEditor() {
   const list = modal.querySelector('#bulk-product-list');
   const submitButton = modal.querySelector('#submit-bulk-upload');
   const status = modal.querySelector('#bulk-upload-status');
+  // 获取进度条元素
+const progressArea = modal.querySelector('#bulk-progress-area');
+const progressBar = modal.querySelector('#bulk-progress-bar');
+const progressText = modal.querySelector('#bulk-progress-text');
 
+const successCount = modal.querySelector('#bulk-success-count');
+const failedCount = modal.querySelector('#bulk-failed-count');
+const pendingCount = modal.querySelector('#bulk-pending-count');
+
+// 更新上传进度
+function updateBulkProgress(success, failed) {
+  const total = files.length;
+  const completed = success + failed;
+  const pending = Math.max(0, total - completed);
+  const percent = total ? (completed / total) * 100 : 0;
+
+  progressArea.style.display = 'block';
+  progressBar.style.width = `${percent}%`;
+
+  progressText.textContent = `${completed} / ${total}`;
+  successCount.textContent = success;
+  failedCount.textContent = failed;
+  pendingCount.textContent = pending;
+}
   modal.querySelector('#bulk-product-images').onchange = function () {
     const selected = Array.from(this.files || []);
 
@@ -613,7 +636,8 @@ function openBulkProductEditor() {
 
     let success = uploaded.size;
     let failed = 0;
-
+    updateBulkProgress(success, failed);
+    
     for (let index = 0; index < files.length; index++) {
       if (uploaded.has(index)) continue;
 
@@ -629,6 +653,7 @@ function openBulkProductEditor() {
         modal.querySelector(`#bulk-item-status-${index}`).textContent =
           '失败：请检查商品名称、价格和库存';
         failed++;
+        updateBulkProgress(success, failed);
         continue;
       }
 
@@ -658,10 +683,12 @@ function openBulkProductEditor() {
 
         uploaded.add(index);
         success++;
-
+        updateBulkProgress(success, failed);
+        
         modal.querySelector(`#bulk-item-status-${index}`).textContent = '✓ 上传成功';
       } catch (error) {
         failed++;
+        updateBulkProgress(success, failed);
         modal.querySelector(`#bulk-item-status-${index}`).textContent =
           `上传失败：${error.message}`;
       }
