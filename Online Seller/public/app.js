@@ -336,6 +336,7 @@ function wireAdminActions() {
     } catch (error) { toast(error.message); button.disabled = false; }
   }));
   $('#add-product')?.addEventListener('click', () => openProductEditor());
+  $('#bulk-add-products')?.addEventListener('click', openBulkProductEditor);
   $$('[data-edit-product]').forEach(button => button.addEventListener('click', () => openProductEditor(state.adminProducts.find(p => p.id === button.dataset.editProduct))));
   $$('[data-toggle-product]').forEach(button => button.addEventListener('click', async () => {
     const product = state.adminProducts.find(p => p.id === button.dataset.toggleProduct);
