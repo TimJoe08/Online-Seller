@@ -276,7 +276,7 @@ async function createOrder(payload, env) {
   const items = [];
   let subtotalCents = 0;
   for (const [productId, quantity] of requested) {
-    const product = await env.DB.prepare('SELECT * FROM products WHERE id = ? AND shopId = ? AND active = 1')
+  const product = await env.DB.prepare('SELECT * FROM products WHERE id = ? AND shopId = ? AND active = 1 AND isArchived = 0')
       .bind(productId, shop.id).first();
     if (!product) return fail('商品信息已变化，请重新确认购物车');
     if (quantity > Number(product.stock)) return fail(`${product.name} 库存不足`, 409);
