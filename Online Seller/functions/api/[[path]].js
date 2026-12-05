@@ -203,7 +203,7 @@ async function handleGet(request, env, path, url) {
       ? await env.DB.prepare('SELECT * FROM shops WHERE slug = ?').bind(slug).first()
       : await env.DB.prepare('SELECT * FROM shops ORDER BY demoAccount DESC, createdAt ASC LIMIT 1').first();
     if (!shop) return fail('店铺不存在', 404);
-    const result = await env.DB.prepare('SELECT * FROM products WHERE shopId = ? AND active = 1 ORDER BY rowid DESC').bind(shop.id).all();
+    const result = await env.DB.prepare('SELECT * FROM products WHERE shopId = ? AND active = 1 AND isArchived = 0 ORDER BY rowid DESC').bind(shop.id).all();
     return json({ shop: publicShop(shop), products: (result.results || []).map(publicProduct) });
   }
   if (!path.startsWith('/api/admin/')) return fail('接口不存在', 404);
