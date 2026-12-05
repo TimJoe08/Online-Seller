@@ -714,7 +714,16 @@ function updateBulkProgress(success, failed) {
   };
 }
 
+function fileToDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
 
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(new Error('图片读取失败'));
+
+    reader.readAsDataURL(file);
+  });
+}
 
 $('#category-tabs').addEventListener('click', event => {
   const button = event.target.closest('[data-category]'); if (!button) return;
