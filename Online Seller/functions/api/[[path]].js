@@ -296,14 +296,16 @@ async function createOrder(payload, env) {
   const order = {
     id, shopId: shop.id, customerName, phone, address,
     guest: `访客-${randomHex(4).toUpperCase()}`,
-    subtotal: subtotalCents / 100, total: subtotalCents / 100,
+    subtotal: subtotalCents / 100,
+    total: subtotalCents / 100,
+    exchangeRateSnapshot: exchangeRate,
+    rmbTotalSnapshot: rmbTotalSnapshot,
     paymentStatus: 'awaiting_transfer', fulfillmentStatus: 'new', createdAt: now, items
   };
   const statements = [env.DB.prepare(`INSERT INTO orders
-    (id, shopId, customerName, phone, address, guest, subtotal, total, paymentStatus, fulfillmentStatus, createdAt)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
-    .bind(id, shop.id, customerName, phone, address, order.guest, order.subtotal, order.total, order.paymentStatus, order.fulfillmentStatus, now)];
-  for (const item of items) statements.push(env.DB.prepare(`INSERT INTO order_items
+  (id, shopId, customerName, phone, address, guest, subtotal, total, exchangeRateSnapshot, rmbTotalSnapshot, paymentStatus, fulfillmentStatus, createdAt)
+  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+  .bind(id, shop.id, customerName, phone, address, order.guest, order.subtotal, order.total, order.exchangeRateSnapshot, order.rmbTotalSnapshot, order.paymentStatus, order.fulfillmentStatus, now)]; for (const item of items) statements.push(env.DB.prepare(`INSERT INTO order_items
     (orderId, shopId, productId, name, unit, quantity, unitPrice, lineTotal, emoji)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`)
     .bind(id, shop.id, item.productId, item.name, item.unit, item.quantity, item.unitPrice, item.lineTotal, item.emoji));
@@ -430,12 +432,19 @@ async function handlePatch(request, env, path) {
       webhook = payload.wechatWebhook.trim();
       if (webhook && !validWebhook(webhook)) return fail('请粘贴企业微信群机器人的完整 Webhook 地址');
     }
+    const exchangeRate = payload.exchangeRate !== undefined
+  ? Number(payload.exchangeRate)
+  : Number(shop.exchangeRate || 1.61);
+
+if (!Number.isFinite(exchangeRate) || exchangeRate <= 0) {
+  return fail('汇率必须是大于 0 的有效数字');
+}
     const name = payload.name ? String(payload.name).trim().slice(0, 80) : shop.name;
     const tagline = payload.tagline ? String(payload.tagline).trim().slice(0, 120) : shop.tagline;
     const address = payload.address ? String(payload.address).trim().slice(0, 120) : shop.address;
-    await env.DB.prepare(`UPDATE shops SET name=?, tagline=?, address=?, paymentQrDataUrl=?, wechatWebhook=? WHERE id=?`)
-      .bind(name, tagline, address, paymentQrDataUrl, webhook, shop.id).run();
-    return json({ shop: publicShop({ ...shop, name, tagline, address, paymentQrDataUrl }), wechatConfigured: Boolean(webhook) });
+    await env.DB.prepare(`UPDATE shops SET name=?, tagline=?, address=?, paymentQrDataUrl=?, wechatWebhook=?, exchangeRate=? WHERE id=?`)
+  .bind(name, tagline, address, paymentQrDataUrl, webhook, exchangeRate, shop.id).run();
+   return json({ shop: publicShop({ ...shop, name, tagline, address, paymentQrDataUrl, exchangeRate }), wechatConfigured: Boolean(webhook) });
   }
   return fail('后台接口不存在', 404);
 }
