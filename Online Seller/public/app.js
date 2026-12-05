@@ -150,7 +150,7 @@ function openPayment(order, notification = {}) {
 }
 
 function openPaymentConfirmation(order) {
-  showModal(`<div class="success-icon">✓</div><span class="eyebrow">THANK YOU</span><h2>转账反馈已记录</h2><p class="modal-lede">店主已在提交订单时收到提醒，会自行核对是否到账。</p><div class="confirmation-details"><div><span>订单号</span><b>${escapeHtml(order.id)}</b></div><div><span>访客身份</span><b>${escapeHtml(order.guest)}</b></div><div><span>订单金额</span><b>${money(order.total)}</b></div><div><span>收款状态</span><b class="status-waiting">待商家确认</b></div></div><button class="primary-button" data-close>好的 <span>✓</span></button>`);
+  showModal(`<div class="success-icon">✓</div><span class="eyebrow">THANK YOU</span><h2>转账反馈已记录</h2><p class="modal-lede">店主已在提交订单时收到提醒，会自行核对是否到账。</p><div class="confirmation-details"><div><span>订单号</span><b>${escapeHtml(order.id)}</b></div><div><span>访客身份</span><b>${escapeHtml(order.guest)}</b></div><div><span>订单金额</span><b>${money(order.total)} / 约 RMB${Number(order.rmbTotalSnapshot || 0).toFixed(2)}</b></div><div><span>收款状态</span><b class="status-waiting">待商家确认</b></div></div><button class="primary-button" data-close>好的 <span>✓</span></button>`);
 }
 
 async function refreshStore() {
