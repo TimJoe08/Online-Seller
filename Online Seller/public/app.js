@@ -232,7 +232,69 @@ function orderCard(order) {
 
 function productsMarkup() {
   const products = state.adminProducts;
-  return `<div class="page-heading"><div><span class="eyebrow">YOUR CATALOG</span><h1>商品管理</h1><p>把好商品、价格和库存更新到店铺。</p></div><button class="primary-button compact" id="add-product">＋ 添加商品</button></div><div class="product-admin-summary"><span>店铺商品 <b>${products.length}</b></span><span>在售中 <b>${products.filter(p => p.active !== false).length}</b></span><span>暂停销售 <b>${products.filter(p => p.active === false).length}</b></span></div><div class="admin-product-grid">${products.map(p => { const image = imageFor(p); return `<article class="admin-product-card"><div class="admin-product-image ${image ? '' : 'no-image'}">${image ? `<img src="${image}" alt="" onerror="this.remove();this.parentElement.classList.add('no-image')">` : ''}<span>${escapeHtml(p.emoji)}</span><span class="product-state ${p.active === false ? 'off' : ''}">${p.active === false ? '已下架' : '在售'}</span></div><div class="admin-product-body"><span class="product-category">${escapeHtml(p.category)} · 库存 ${p.stock}</span><h3>${escapeHtml(p.name)}</h3><p>${escapeHtml(p.description || p.unit)}</p><div class="admin-product-bottom"><b>${money(p.price)} <small>/ ${escapeHtml(p.unit)}</small></b><div><button class="icon-action" data-edit-product="${p.id}" aria-label="编辑">✎</button><button class="icon-action" data-toggle-product="${p.id}" aria-label="上下架">${p.active === false ? '↥' : '⊖'}</button></div></div></div></article>`; }).join('')}</div>`;
+  const normalProducts = products.filter(p => p.isArchived !== 1);
+  const archivedProducts = products.filter(p => p.isArchived === 1);
+
+  return `
+    <div class="page-heading">
+      <div>
+        <span class="eyebrow">YOUR CATALOG</span>
+        <h1>商品管理</h1>
+        <p>把好商品、价格和库存更新到店铺。</p>
+      </div>
+      <button class="primary-button compact" id="add-product">＋ 添加商品</button>
+    </div>
+
+    <div class="product-admin-summary">
+      <span>店铺商品 <b>${normalProducts.length}</b></span>
+      <span>在售中 <b>${normalProducts.filter(p => p.active !== false).length}</b></span>
+      <span>暂停销售 <b>${normalProducts.filter(p => p.active === false).length}</b></span>
+      <span>已归档 <b>${archivedProducts.length}</b></span>
+    </div>
+
+    <div class="admin-product-grid">
+      ${products.map(p => {
+        const image = imageFor(p);
+        const archived = p.isArchived === 1;
+
+        return `
+          <article class="admin-product-card">
+            <div class="admin-product-image ${image ? '' : 'no-image'}">
+              ${image ? `<img src="${image}" alt="" onerror="this.remove();this.parentElement.classList.add('no-image')">` : ''}
+              <span>${escapeHtml(p.emoji)}</span>
+              <span class="product-state ${archived || p.active === false ? 'off' : ''}">
+                ${archived ? '已归档' : p.active === false ? '已下架' : '在售'}
+              </span>
+            </div>
+
+            <div class="admin-product-body">
+              <span class="product-category">
+                ${escapeHtml(p.category)} · 库存 ${p.stock}
+              </span>
+
+              <h3>${escapeHtml(p.name)}</h3>
+              <p>${escapeHtml(p.description || p.unit)}</p>
+
+              <div class="admin-product-bottom">
+                <b>${money(p.price)} <small>/ ${escapeHtml(p.unit)}</small></b>
+
+                <div>
+                  ${archived
+                    ? `<button class="icon-action" data-restore-product="${p.id}" aria-label="恢复商品">↶</button>`
+                    : `
+                      <button class="icon-action" data-edit-product="${p.id}" aria-label="编辑">✎</button>
+                      <button class="icon-action" data-toggle-product="${p.id}" aria-label="上下架">${p.active === false ? '↥' : '⊖'}</button>
+                      <button class="icon-action" data-delete-product="${p.id}" aria-label="归档商品">🗑</button>
+                    `
+                  }
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('')}
+    </div>
+  `;
 }
 
 function storeMarkup() {
