@@ -19,7 +19,8 @@ function publicShop(row) {
   return {
     id: row.id, slug: row.slug, name: row.name, tagline: row.tagline,
     address: row.address, merchantName: row.merchantName,
-    paymentQrDataUrl: row.paymentQrDataUrl || ''
+   paymentQrDataUrl: row.paymentQrDataUrl || '',
+exchangeRate: Number(row.exchangeRate || 1.61)
   };
 }
 
@@ -36,7 +37,10 @@ function orderRow(row, items) {
   return {
     id: row.id, shopId: row.shopId, customerName: row.customerName,
     phone: row.phone, address: row.address, guest: row.guest,
-    subtotal: Number(row.subtotal), total: Number(row.total),
+    subtotal: Number(row.subtotal),
+    total: Number(row.total),
+    exchangeRateSnapshot: Number(row.exchangeRateSnapshot || 1.61),
+    rmbTotalSnapshot: Number(row.rmbTotalSnapshot || 0),
     paymentStatus: row.paymentStatus, fulfillmentStatus: row.fulfillmentStatus,
     createdAt: row.createdAt, reportedPaidAt: row.reportedPaidAt,
     paidAt: row.paidAt, shippedAt: row.shippedAt, items
@@ -280,6 +284,13 @@ async function createOrder(payload, env) {
     subtotalCents += unitCents * quantity;
     items.push({ productId: product.id, name: product.name, unit: product.unit, quantity, unitPrice: unitCents / 100, lineTotal: unitCents * quantity / 100, emoji: product.emoji });
   }
+    const exchangeRate = Number(shop.exchangeRate || 1.61);
+
+  if (!Number.isFinite(exchangeRate) || exchangeRate <= 0) {
+    return fail('店铺汇率设置无效，请联系商家');
+  }
+
+  const rmbTotalSnapshot = Math.round((subtotalCents / 100) * exchangeRate * 100) / 100;
   const now = isoNow();
   const id = `LL${Date.now().toString().slice(-8)}${randomHex(2).toUpperCase()}`;
   const order = {
