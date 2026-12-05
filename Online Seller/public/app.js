@@ -14,9 +14,22 @@ async function api(path, options = {}) {
     headers: { ...(options.body ? { 'Content-Type': 'application/json' } : {}), ...(options.headers || {}) },
     credentials: 'same-origin'
   });
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(data.error || '请求失败，请稍后再试');
-  return data;
+ const raw = await response.text();
+let data;
+
+try {
+  data = raw ? JSON.parse(raw) : {};
+} catch {
+  throw new Error(
+    `服务器返回了非 JSON 内容（HTTP ${response.status}）：${raw.slice(0, 200)}`
+  );
+}
+
+if (!response.ok) {
+  throw new Error(data.error || `请求失败（HTTP ${response.status}）`);
+}
+
+return data;
 }
 
 function toast(message) {
