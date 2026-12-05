@@ -243,7 +243,10 @@ function productsMarkup() {
         <h1>商品管理</h1>
         <p>管理商品、库存、上下架和归档。</p>
       </div>
-      <button class="primary-button compact" id="add-product">＋ 添加商品</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+  <button class="primary-button compact" id="add-product">＋ 添加商品</button>
+  <button class="primary-button compact" id="bulk-add-products">⇧ 批量上传（最多5个）</button>
+</div>
     </div>
 
     <div class="product-admin-summary">
