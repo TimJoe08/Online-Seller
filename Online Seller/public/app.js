@@ -69,7 +69,7 @@ function renderProducts() {
     const image = imageFor(p);
     return `<article class="product-card" style="--card-index:${index}">
       <div class="product-image ${image ? '' : 'no-image'}">${image ? `<img src="${image}" alt="${escapeHtml(p.name)}" loading="lazy" onerror="this.remove();this.parentElement.classList.add('no-image')">` : ''}<span class="product-emoji">${escapeHtml(p.emoji || '🛍️')}</span>${p.stock < 6 ? '<span class="low-stock">少量现货</span>' : ''}<button class="quick-add" data-add="${p.id}" aria-label="加入购物袋">${quantity ? `${quantity}　+` : '+'}</button></div>
-      <div class="product-info"><span class="product-category">${escapeHtml(p.category)}</span><h3>${escapeHtml(p.name)}</h3><p>${escapeHtml(p.description || '新鲜好物，邻里精选')}</p><div class="product-price"><b>${money(p.price)}</b><span>/ ${escapeHtml(p.unit)}</span></div></div>
+      <div class="product-info"><span class="product-category">${escapeHtml(p.category)}</span><h3>${escapeHtml(p.name)}</h3><p>${escapeHtml(p.description || '一切好物，店主精选')}</p><div class="product-price"><b>${money(p.price)}</b><span>/ ${escapeHtml(p.unit)}</span></div></div>
     </article>`;
   }).join('') : `<div class="no-products"><span>🧺</span><b>这个分类暂时没有商品</b><small>店主正在准备新鲜好物</small></div>`;
 }
@@ -157,7 +157,7 @@ async function refreshStore() {
   const slug = new URLSearchParams(location.search).get('shop');
   const { shop, products } = await api(`/api/store${slug ? `?shop=${encodeURIComponent(slug)}` : ''}`);
   state.shop = shop; state.products = products;
-  document.title = `${shop.name} · 把新鲜送到家`;
+  document.title = `${shop.name} · 把美好送到家`;
   $('#brand-name').textContent = shop.name;
   $('#admin-brand-name').textContent = shop.name;
   $('#sidebar-shop-name').textContent = shop.name;
@@ -214,7 +214,7 @@ function overviewMarkup() {
   const waiting = state.orders.filter(o => o.paymentStatus !== 'paid').length;
   const newOrders = state.orders.filter(o => o.paymentStatus === 'paid' && o.fulfillmentStatus === 'new').length;
   const latest = state.orders.slice(0, 5);
-  return `<div class="page-heading"><div><span class="eyebrow">TUESDAY · YOUR STORE AT A GLANCE</span><h1>早上好，店主 <span>☀</span></h1><p>今天也为邻里准备一点新鲜。</p></div><button class="primary-button compact" data-page="products">＋ 上架商品</button></div>
+  return `<div class="page-heading"><div><span class="eyebrow">TUESDAY · YOUR STORE AT A GLANCE</span><h1>您好，我们伟大的店主老板 <span>☀</span></h1><p>今天也为邻里准备一点新鲜。</p></div><button class="primary-button compact" data-page="products">＋ 上架商品</button></div>
     <div class="metric-grid"><article class="metric-card"><span>累计收款 <i>↗</i></span><b>${money(gross)}</b><small>顾客直接转入商家账户</small><div class="metric-spark green-spark">〰</div></article><article class="metric-card"><span>全部订单 <i>▤</i></span><b>${state.orders.length}</b><small>包含待付款和已完成订单</small><div class="metric-spark peach-spark">↗</div></article><article class="metric-card"><span>待确认收款 <i>◷</i></span><b>${waiting}</b><small>核对转账后即可备货</small><div class="metric-spark blue-spark">⌁</div></article><article class="metric-card"><span>待备货订单 <i>▱</i></span><b>${newOrders}</b><small>收款确认后安排配送</small><div class="metric-spark lilac-spark">✳</div></article></div>
     <div class="admin-grid-two"><section class="admin-card recent-card"><div class="card-heading"><div><span class="eyebrow">LATEST ACTIVITY</span><h2>最近订单</h2></div><button class="link-button" data-page="orders">查看全部 →</button></div>${latest.length ? `<div class="recent-list">${latest.map(order => { const [label, cls] = statusText(order); return `<div class="recent-row"><span class="order-dot">${escapeHtml(order.items[0]?.emoji || '🛍️')}</span><div class="recent-order-main"><b>${escapeHtml(order.customerName)} <small>${escapeHtml(order.guest)}</small></b><span>${escapeHtml(order.id)} · ${dateText(order.createdAt)}</span></div><div class="recent-order-side"><b>${money(order.total)}</b><span class="status ${cls}">${label}</span></div></div>`; }).join('')}</div>` : `<div class="admin-empty"><span>🧺</span><b>还没有订单</b><small>分享店铺二维码，迎接第一位顾客吧。</small></div>`}</section><section class="admin-card quick-card"><span class="eyebrow">QUICK ACTIONS</span><h2>今天想做什么？</h2><button data-page="products"><span class="quick-icon green">＋</span><span><b>添加商品</b><small>编辑名称、价格与库存</small></span><i>→</i></button><button data-page="store"><span class="quick-icon peach">⌑</span><span><b>分享店铺二维码</b><small>让顾客扫码进入你的店</small></span><i>→</i></button><div class="fee-note">顾客转账到你设置的收款码。平台不代收，也不扣佣金。</div></section></div>`;
 }
