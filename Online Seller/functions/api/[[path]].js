@@ -452,10 +452,16 @@ if (!Number.isFinite(exchangeRate) || exchangeRate <= 0) {
 async function handleDelete(request, env, path) {
   const auth = await ensureMerchant(request, env);
   if (auth.response) return auth.response;
+
   const match = /^\/api\/admin\/products\/([^/]+)$/.exec(path);
   if (!match) return fail('后台接口不存在', 404);
+
   const id = decodeURIComponent(match[1]);
-  await env.DB.prepare('DELETE FROM products WHERE id=? AND shopId=?').bind(id, auth.shop.id).run();
+
+  await env.DB.prepare(
+    'UPDATE products SET isArchived = 1 WHERE id = ? AND shopId = ?'
+  ).bind(id, auth.shop.id).run();
+
   return json({ ok: true });
 }
 
