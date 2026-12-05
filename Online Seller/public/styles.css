@@ -45,3 +45,7 @@
     object-fit: contain !important;
     object-position: center !important; 
 }
+.product-card .product-image .quick-add {
+    position: relative;
+    z-index: 10;
+}
