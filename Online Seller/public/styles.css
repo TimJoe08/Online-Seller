@@ -23,10 +23,23 @@
     width: 100%;
     clear: both;
 }
+/* 商品卡片磨砂玻璃悬浮效果 */
+.product-card {
+    background: transparent !important;
+}
 
+.product-image {
+    position: relative;
+    z-index: 1;
+}
 .product-info {
-    background: rgba(255, 255, 255, 0.40) !important;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-top: 1px solid rgba(255, 255, 255, 0.4);
+    position: relative;
+    z-index: 2;
+    margin-top: -65px;
+    background: rgba(255, 255, 255, 0.45) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 14px 14px 0 0;
+    padding: 13px;
 }
