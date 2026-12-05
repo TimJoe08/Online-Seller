@@ -466,7 +466,7 @@ function openBulkProductEditor() {
   modal.className = 'modal-backdrop';
 
   modal.innerHTML = `
-    <div class="modal-card" style="max-width:850px;width:95%;max-height:90vh;overflow-y:auto;">
+   <div class="modal-card bulk-upload-card">
       <div class="modal-header">
         <h2>批量上传商品</h2>
         <button type="button" class="icon-action" id="close-bulk-upload">✕</button>
@@ -533,7 +533,7 @@ function openBulkProductEditor() {
     uploaded.clear();
 
     list.innerHTML = files.map((file, index) => `
-      <div style="border:1px solid #ddd;padding:14px;margin-top:14px;border-radius:12px;">
+    <div class="bulk-product-card">
         <h3>商品 ${index + 1}</h3>
 
         <img
