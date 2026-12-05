@@ -417,6 +417,19 @@ async function handlePatch(request, env, path) {
     const id = decodeURIComponent(productMatch[1]);
     const row = await env.DB.prepare('SELECT * FROM products WHERE id=? AND shopId=?').bind(id, shop.id).first();
     if (!row) return fail('商品不存在', 404);
+    if (payload.isArchived !== undefined) {
+  const isArchived = Number(payload.isArchived);
+
+  if (![0, 1].includes(isArchived)) {
+    return fail('归档状态无效');
+  }
+
+  await env.DB.prepare(
+    'UPDATE products SET isArchived = ? WHERE id = ? AND shopId = ?'
+  ).bind(isArchived, id, shop.id).run();
+
+  return json({ ok: true });
+}
     return uploadProduct(payload, shop, env, publicProduct(row));
   }
   if (path === '/api/admin/shop') {
