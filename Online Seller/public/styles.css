@@ -43,26 +43,4 @@
     border-radius: 14px 14px 0 0;
     padding: 13px;
 }
-
-/* 商品信息栏透明测试 */
-.product-card {
-    background: transparent !important;
-}
-
-.product-info {
-    background: rgba(255, 255, 255, 0.25) !important;
-    backdrop-filter: blur(15px) !important;
-    -webkit-backdrop-filter: blur(15px) !important;
-    position: relative !important;
-    z-index: 10 !important;
-}
-/* 测试：让商品信息栏向上覆盖图片 */
-.product-card .product-info {
-    transform: translateY(-80px) !important;
-    background: rgba(255, 0, 0, 0.45) !important;
-    position: relative !important;
-    z-index: 20 !important;
-}
-body {
-    background: red !important;
-}
+  
