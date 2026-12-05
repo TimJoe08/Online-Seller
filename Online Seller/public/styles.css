@@ -43,3 +43,10 @@
     border-radius: 14px 14px 0 0;
     padding: 13px;
 }
+
+/* 强制测试商品信息栏透明 */
+#product-grid .product-card .product-info {
+    background-color: rgba(255, 0, 0, 0.25) !important;
+    background-image: none !important;
+    opacity: 1 !important;
+}
