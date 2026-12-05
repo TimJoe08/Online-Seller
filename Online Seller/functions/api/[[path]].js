@@ -352,7 +352,7 @@ async function handlePost(request, env, path) {
     if (!row) return fail('订单不存在', 404);
     if (row.paymentStatus === 'awaiting_transfer') await env.DB.prepare(`UPDATE orders SET paymentStatus='awaiting_confirmation', reportedPaidAt=? WHERE id=?`)
       .bind(isoNow(), id).run();
-    const updated = await env.DB.prepare('SELECT id, guest, total, paymentStatus FROM orders WHERE id = ?').bind(id).first();
+    const updated = await env.DB.prepare('SELECT id, guest, total, exchangeRateSnapshot, rmbTotalSnapshot, paymentStatus FROM orders WHERE id = ?').bind(id).first();
     return json({ order: updated });
   }
 
