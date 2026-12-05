@@ -459,7 +459,79 @@ function openProductEditor(product = null) {
     } catch (error) { toast(error.message); button.disabled = false; }
   });
 }
+function openBulkProductEditor() {
+  const modal = document.createElement('div');
+  modal.className = 'modal-backdrop';
 
+  modal.innerHTML = `
+    <div class="modal-card" style="max-width:850px;width:95%;">
+      <div class="modal-header">
+        <h2>批量上传商品</h2>
+        <button type="button" class="icon-action" id="close-bulk-upload">✕</button>
+      </div>
+
+      <p>最多一次上传5个商品，每张图片不超过650KB。</p>
+
+      <input
+        type="file"
+        id="bulk-product-images"
+        accept="image/png,image/jpeg,image/webp"
+        multiple
+      >
+
+      <div id="bulk-product-list"></div>
+
+      <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:20px;">
+        <button type="button" class="secondary-button" id="cancel-bulk-upload">取消</button>
+        <button type="button" class="primary-button" id="submit-bulk-upload">开始上传</button>
+      </div>
+    </div>
+  `;
+
+  document.body.appendChild(modal);
+
+  const close = () => modal.remove();
+
+  modal.querySelector('#close-bulk-upload').onclick = close;
+  modal.querySelector('#cancel-bulk-upload').onclick = close;
+
+  modal.querySelector('#bulk-product-images').onchange = function () {
+    const files = Array.from(this.files || []);
+
+    if (files.length > 5) {
+      alert('一次最多选择5张图片');
+      this.value = '';
+      return;
+    }
+
+    for (const file of files) {
+      if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) {
+        alert('只支持 PNG、JPG、WebP 图片');
+        this.value = '';
+        return;
+      }
+
+      if (file.size > 650 * 1024) {
+        alert(`图片 ${file.name} 超过650KB`);
+        this.value = '';
+        return;
+      }
+    }
+
+    const list = modal.querySelector('#bulk-product-list');
+
+    list.innerHTML = files.map((file, index) => `
+      <div style="border:1px solid #ddd;padding:12px;margin-top:12px;border-radius:10px;">
+        <b>商品 ${index + 1}：${escapeHtml(file.name)}</b>
+        <p>图片已选择，商品资料填写功能下一步添加。</p>
+      </div>
+    `).join('');
+  };
+
+  modal.querySelector('#submit-bulk-upload').onclick = () => {
+    alert('批量上传表单还在开发中，请稍等下一步。');
+  };
+}
 function fileToDataUrl(file) {
   return new Promise((resolve, reject) => { const reader = new FileReader(); reader.onload = () => resolve(reader.result); reader.onerror = () => reject(new Error('图片读取失败')); reader.readAsDataURL(file); });
 }
