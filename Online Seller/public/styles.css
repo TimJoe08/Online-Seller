@@ -445,3 +445,41 @@
         font-size: 9px;
     }
 }
+/* ===== 顶部购物袋按钮：淡黄色 ===== */
+.cart-top {
+    background: #FFF3CC !important;
+    border: 1px solid #F3E2A8 !important;
+    color: #80652A !important;
+    border-radius: 12px !important;
+    padding: 7px 12px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+
+.cart-top .cart-icon {
+    font-size: 22px;
+    color: #80652A;
+}
+
+.cart-top .cart-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+}
+
+.cart-top .cart-text b {
+    font-size: 13px;
+}
+
+.cart-top .cart-text small {
+    font-size: 9px;
+    color: #9B8045;
+    white-space: nowrap;
+}
+
+.cart-top .cart-count {
+    background: #E8C96F !important;
+    color: #5C471A !important;
+}
