@@ -367,3 +367,36 @@
     flex-wrap: wrap !important;
   }
 }
+/* ===== 商品卡：图片80%，信息栏20%，取消磨砂 ===== */
+
+.product-card {
+    display: flex !important;
+    flex-direction: column !important;
+    background: #fff !important;
+    overflow: visible !important;
+    position: relative !important;
+}
+
+/* 上方图片区域 */
+.product-card .product-image {
+    flex: 0 0 80% !important;
+    height: 80% !important;
+    margin: 0 !important;
+    overflow: hidden;
+    background: #f7f7f4 !important;
+    position: relative;
+}
+
+/* 下方商品信息区域 */
+.product-card .product-info {
+    flex: 0 0 20% !important;
+    height: 20% !important;
+    margin: 0 !important;
+
+    background: #fff !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+
+    border: none !important;
+    padding: 10px 13px !important;
+}
