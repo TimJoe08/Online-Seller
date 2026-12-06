@@ -463,6 +463,7 @@ if (!Number.isFinite(exchangeRate) || exchangeRate <= 0) {
   return fail('后台接口不存在', 404);
 }
 
+
 async function handleDelete(request, env, path) {
   const auth = await ensureMerchant(request, env);
   if (auth.response) return auth.response;
@@ -472,11 +473,14 @@ async function handleDelete(request, env, path) {
 
   const id = decodeURIComponent(match[1]);
 
-  await env.DB.prepare(
-    'UPDATE products SET isArchived = 1 WHERE id = ? AND shopId = ?'
+  const result = await env.DB.prepare(
+    'DELETE FROM products WHERE id = ? AND shopId = ?'
   ).bind(id, auth.shop.id).run();
 
-  return json({ ok: true });
+  return json({
+    ok: true,
+    deleted: result.meta?.changes > 0
+  });
 }
 
 export async function onRequest(context) {
