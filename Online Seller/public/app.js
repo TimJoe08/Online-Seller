@@ -95,6 +95,15 @@ function openProductImage(src, alt = '') {
 
   document.body.appendChild(overlay);
 }
+// 点击商品图片时打开大图
+document.addEventListener('click', function (event) {
+  const img = event.target.closest('.product-image img');
+
+  if (!img) return;
+
+  event.stopPropagation();
+  openProductImage(img.src, img.alt);
+});
 function cartProducts() {
   return [...state.cart.entries()].map(([id, quantity]) => ({ product: state.products.find(p => p.id === id), quantity })).filter(row => row.product);
 }
