@@ -436,3 +436,28 @@
     font-size: 30px;
     cursor: pointer;
 }
+/* 修复商品文字溢出白色信息栏 */
+.product-card {
+    overflow: hidden !important;
+    background: #fff !important;
+}
+
+.product-card .product-info {
+    flex: 1 1 auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin-top: 0 !important;
+    box-sizing: border-box !important;
+    background: #fff !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: none !important;
+    padding: 10px 13px 15px !important;
+}
+
+.product-card .product-info h3,
+.product-card .product-info p,
+.product-card .product-price {
+    max-width: 100%;
+    box-sizing: border-box;
+}
