@@ -38,9 +38,9 @@ SESSIONS = {}
 
 SEED = {
     "shop": {
-        "id": "shop-linli-01", "slug": "linli-fresh", "name": "小日子鲜选",
-        "tagline": "把今天的新鲜，送到家门口", "address": "吉隆坡 · Mont Kiara",
-        "merchantName": "小日子鲜选店主", "paymentQrDataUrl": "",
+        "id": "shop-linli-01", "slug": "linli-fresh", "name": "店铺精选",
+        "tagline": "把今天的美好，送到家门口", "address": "吉隆坡 · Mont Kiara",
+        "merchantName": "每日精选店主", "paymentQrDataUrl": "",
     },
     "products": [
         {"id": "p-avocado", "name": "墨西哥牛油果", "category": "水果", "price": 12.9, "unit": "2 粒", "stock": 32, "emoji": "🥑", "image": "photo-1523049673857-eb18f1d7b578", "description": "奶油般绵密，刚好成熟"},
