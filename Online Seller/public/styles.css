@@ -5,53 +5,7 @@
 
 @media(max-width:1000px){.wrap{width:min(100% - 44px,850px)}.topbar{padding-inline:22px}.hero{gap:15px}.hero h1{font-size:54px}.hero-art{height:300px}.sun-disc{width:280px;height:280px}.hero-photo{height:250px}.product-layout{grid-template-columns:minmax(0,1fr) 255px;gap:15px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-content{padding:26px 24px}.dashboard{grid-template-columns:210px 1fr}.metric-grid{grid-template-columns:repeat(2,1fr)}.admin-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){body{font-size:13px}.wrap{width:calc(100% - 34px)}.topbar{height:66px;padding:0 17px}.brand{min-width:auto;gap:8px}.brand-mark{width:34px;height:34px;border-radius:11px;font-size:19px}.brand-copy b{font-size:13px}.brand-copy small{font-size:6px}.delivery-note{display:none}.top-actions{gap:12px}.text-button{font-size:10px}.cart-top{padding:8px 10px;gap:6px;font-size:10px}.cart-icon{font-size:15px}.hero{grid-template-columns:1fr;gap:0;padding:35px 0 20px;min-height:auto}.hero-copy{padding:0 3px}.hero h1{font-size:45px;margin:15px 0 11px}.hero-copy>p{font-size:12px}.hero-cta{padding:11px 13px}.hero-trust{margin-top:16px}.hero-art{height:244px;margin-top:14px}.sun-disc{width:230px;height:230px;top:2px}.hero-photo{width:75%;height:208px}.hero-label{width:64px;height:64px;font-size:8px;top:18px}.floating-note{bottom:7px;left:1%;padding:8px 11px}.hero-scribble{font-size:13px;right:7%;bottom:17px}.benefits{width:100%;padding:13px 9px;grid-template-columns:repeat(3,1fr)}.benefits>div{padding:0 5px;gap:6px;justify-content:center;border:0}.benefits>div:first-child{padding-left:5px}.benefit-icon{width:30px;height:30px;border-radius:9px;font-size:14px;flex:0 0 30px}.benefits b{font-size:8px}.benefits small{font-size:7px;line-height:1.4}.shop-section{padding:41px 0 50px}.section-heading{margin-bottom:17px}.section-heading h2{font-size:22px}.section-heading p{font-size:10px}.view-all{font-size:9px}.category-tabs{gap:6px;margin-bottom:15px}.category-tab{font-size:9px;padding:7px 11px}.product-layout{grid-template-columns:1fr}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-image{height:135px}.product-info{padding:10px}.product-info h3{font-size:11px}.product-info p{font-size:9px}.product-price b{font-size:12px}.quick-add{width:29px;height:29px;right:8px;bottom:8px}.cart-panel{position:static;min-height:180px;margin-top:10px;padding:14px}.cart-panel-head h3{font-size:13px}.empty-cart{min-height:100px}.bottom-promo{padding:23px 22px;min-height:145px}.bottom-promo h2{font-size:21px}.bottom-promo p{font-size:9px;max-width:240px}.promo-mark{font-size:61px;margin-right:24px}.promo-mark span{font-size:26px;right:-28px}.footer{min-height:78px;flex-wrap:wrap;gap:8px;padding-block:14px}.footer>span{order:3;width:100%;font-size:8px}.small-brand .brand-mark{width:28px;height:28px}.footer button{font-size:9px}.modal-backdrop{padding:10px}.modal{padding:25px 20px 20px;border-radius:16px}.modal h2{font-size:21px}.login-screen{grid-template-columns:1fr}.login-art{min-height:150px;font-size:17px}.login-art:before,.login-art:after{width:210px;height:210px}.login-stamp{top:15px;left:22px;width:46px;height:46px;border-radius:14px;font-size:23px}.login-fruit{bottom:15px;right:22px;font-size:18px}.login-form-wrap{padding:18px 23px 35px;min-height:calc(100vh - 150px)}.back-store{align-self:flex-start}.login-form{margin:38px auto 0}.login-form h1{font-size:31px}.dashboard{display:block}.admin-sidebar{position:fixed;z-index:20;left:-240px;top:0;width:235px;transition:left .2s;box-shadow:var(--shadow)}.dashboard.mobile-nav-open .admin-sidebar{left:0}.admin-topbar{height:57px;padding:0 15px}.mobile-back{display:inline-block;border:0;background:none;color:#6d7e70;margin-right:9px;font-size:14px}.admin-breadcrumb{font-size:9px}.admin-top-right{gap:8px}.demo-pill{font-size:7px;padding:5px 6px}.store-preview{font-size:9px}.user-avatar{width:26px;height:26px}.admin-content{padding:21px 14px 45px}.page-heading{align-items:flex-start;gap:9px}.page-heading h1{font-size:21px}.page-heading p{font-size:9px;max-width:230px}.primary-button.compact,.outline-button{padding:9px;font-size:9px;white-space:nowrap}.metric-grid{gap:8px}.metric-card{min-height:107px;padding:11px}.metric-card>span{font-size:8px}.metric-card>b{font-size:19px;margin:12px 0 2px}.metric-card>small{font-size:7px}.metric-spark{font-size:18px;right:8px;bottom:8px}.admin-grid-two{grid-template-columns:1fr}.admin-card{padding:14px}.recent-row{gap:7px}.recent-order-side>b{font-size:9px}.recent-order-main b{font-size:9px}.filter-row{overflow:auto}.order-filter{white-space:nowrap;padding:7px 8px;font-size:8px}.order-card{padding:12px}.order-card-body{grid-template-columns:1fr;gap:10px}.order-card-bottom{flex-wrap:wrap}.order-card-bottom>span{flex:1 1 100%}.order-card-bottom>b{margin-right:auto}.admin-product-grid{gap:9px}.admin-product-image{height:100px}.admin-product-body{padding:9px}.admin-product-body h3{font-size:10px}.admin-product-bottom>b{font-size:10px}.icon-action{width:23px;height:23px}.store-settings-grid{grid-template-columns:1fr}.store-profile-card{grid-row:auto}.direct-pay-banner{grid-column:auto}.store-qr-frame{width:150px;height:150px}.payment-code-preview{width:130px;height:130px}.product-admin-summary{gap:12px;font-size:8px}.form-two-col{gap:7px}}
-/* =================================
-   商品卡片 - 轻量磨砂玻璃效果
-================================= */
 
-.product-card {
-    background: transparent !important;
-    overflow: hidden;
-}
-
-.product-card .product-image {
-    position: relative;
-    z-index: 1;
-}
-
-.product-card .product-info {
-    position: relative;
-    z-index: 2;
-
-    /* 磨砂栏只覆盖照片底部约20% */
-    margin-top: -27px !important;
-
-    /* 轻透磨砂 */
-    background: rgba(255, 255, 255, 0.22) !important;
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-
-    border-top: 1px solid rgba(255, 255, 255, 0.3);
-    padding: 13px 13px 15px;
-}
-/* 商品图片完整显示，不裁切原图 */
-.product-image {
-    background: #f7f7f4 !important;
-}
-
-.product-image img {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: contain !important;
-    object-position: center !important; 
-}
-/* 让商品卡片的加号按钮显示在磨砂栏上方 */
-.product-card .product-image {
-    z-index: auto !important;
-}
-
-.product-card .product-image .quick-add {
-    z-index: 3 !important;
 }
 /* 修复商品管理卡片按钮显示 */
 .admin-product-bottom {
@@ -367,39 +321,7 @@
     flex-wrap: wrap !important;
   }
 }
-/* ===== 商品卡：图片80%，信息栏20%，取消磨砂 ===== */
 
-.product-card {
-    display: flex !important;
-    flex-direction: column !important;
-    background: #fff !important;
-    overflow: visible !important;
-    position: relative !important;
-}
-
-/* 上方图片区域 */
-.product-card .product-image {
-    flex: 0 0 80% !important;
-    height: 80% !important;
-    margin: 0 !important;
-    overflow: hidden;
-    background: #f7f7f4 !important;
-    position: relative;
-}
-
-/* 下方商品信息区域 */
-.product-card .product-info {
-    flex: 0 0 20% !important;
-    height: 20% !important;
-    margin: 0 !important;
-
-    background: #fff !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-
-    border: none !important;
-    padding: 10px 13px !important;
-}
 /* 商品图片放大弹窗 */
 .product-image-modal {
     position: fixed;
@@ -436,28 +358,90 @@
     font-size: 30px;
     cursor: pointer;
 }
-/* 修复商品文字溢出白色信息栏 */
+/* ===== 每日精选商品卡最终样式 ===== */
+
 .product-card {
+    display: flex !important;
+    flex-direction: column !important;
+    height: auto !important;
     overflow: hidden !important;
     background: #fff !important;
 }
 
-.product-card .product-info {
-    flex: 1 1 auto !important;
-    height: auto !important;
-    min-height: 0 !important;
-    margin-top: 0 !important;
-    box-sizing: border-box !important;
-    background: #fff !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    border: none !important;
-    padding: 10px 13px 15px !important;
+/* 图片区域 */
+.product-card .product-image {
+    flex: none !important;
+    width: 100% !important;
+    height: 153px !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    position: relative !important;
+    background: #f7f7f4 !important;
 }
 
-.product-card .product-info h3,
-.product-card .product-info p,
+/* 商品图片 */
+.product-card .product-image img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+}
+
+/* 白色信息栏 */
+.product-card .product-info {
+    display: block !important;
+    position: relative !important;
+    flex: none !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 10px 13px 13px !important;
+    background: #fff !important;
+    border: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-sizing: border-box !important;
+}
+
+/* 商品名称 */
+.product-card .product-info h3 {
+    margin: 4px 0 3px !important;
+    font-size: 13px;
+    color: #24352c !important;
+}
+
+/* 商品描述 */
+.product-card .product-info p {
+    margin: 0 !important;
+    color: #929b94 !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* 商品价格 */
 .product-card .product-price {
-    max-width: 100%;
-    box-sizing: border-box;
+    display: flex !important;
+    align-items: baseline !important;
+    margin-top: 10px !important;
+}
+
+/* 手机端 */
+@media(max-width:700px) {
+    .product-card .product-image {
+        height: 135px !important;
+    }
+
+    .product-card .product-info {
+        padding: 10px !important;
+    }
+
+    .product-card .product-info h3 {
+        font-size: 11px;
+    }
+
+    .product-card .product-info p {
+        font-size: 9px;
+    }
 }
