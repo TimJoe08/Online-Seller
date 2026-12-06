@@ -158,9 +158,9 @@ async function refreshStore() {
   const { shop, products } = await api(`/api/store${slug ? `?shop=${encodeURIComponent(slug)}` : ''}`);
   state.shop = shop; state.products = products;
   document.title = `${shop.name} · 把美好送到家`;
-  $('#brand-name').textContent = shop.name;
-  $('#admin-brand-name').textContent = shop.name;
-  $('#sidebar-shop-name').textContent = shop.name;
+ $('#brand-name').textContent = '每日精选';
+ $('#admin-brand-name').textContent = '每日精选';
+ $('#sidebar-shop-name').textContent = '每日精选';
   $('#store-location-label').textContent = shop.address || '配送区域待设置';
   $('#storefront .hero-copy > p').innerHTML = `${escapeHtml(shop.tagline || '把最好的送到家门口')}<br class="desktop-only">挑好您喜欢的，我们替你打包。`;
   $('#storefront h1').innerHTML = `把今天的每一份商品<br><em>送到家门口。</em>`;
