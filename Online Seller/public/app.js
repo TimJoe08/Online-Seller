@@ -344,6 +344,7 @@ function wireAdminActions() {
     catch (error) { toast(error.message); }
   }));
 // 归档商品
+
 $$('[data-delete-product]').forEach(button => button.addEventListener('click', async () => {
   const product = state.adminProducts.find(
     p => p.id === button.dataset.deleteProduct
@@ -351,7 +352,7 @@ $$('[data-delete-product]').forEach(button => button.addEventListener('click', a
 
   if (!product) return;
 
-  if (!confirm(`确定要归档「${product.name}」吗？`)) return;
+  if (!confirm(`⚠️ 确定要永久删除「${product.name}」吗？\n\n删除后无法恢复，请谨慎操作。`)) return;
 
   try {
     await api(`/api/admin/products/${product.id}`, {
@@ -360,11 +361,12 @@ $$('[data-delete-product]').forEach(button => button.addEventListener('click', a
 
     await loadAdminData();
     renderAdminPage();
-    toast('商品已归档');
+    toast('商品已永久删除');
   } catch (error) {
     toast(error.message);
   }
 }));
+
 
 // 恢复商品
 $$('[data-restore-product]').forEach(button => button.addEventListener('click', async () => {
