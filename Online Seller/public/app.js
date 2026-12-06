@@ -128,6 +128,14 @@ document.addEventListener('click', function (event) {
   event.stopPropagation();
   openProductImage(img.src, img.alt);
 });
+// 点击收款二维码，全屏放大
+document.addEventListener('click', function (event) {
+  const img = event.target.closest('.clickable-payment-qr');
+
+  if (!img) return;
+
+  openPaymentQr(img.src, img.alt);
+});
 function cartProducts() {
   return [...state.cart.entries()].map(([id, quantity]) => ({ product: state.products.find(p => p.id === id), quantity })).filter(row => row.product);
 }
