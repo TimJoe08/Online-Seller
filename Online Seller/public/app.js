@@ -282,14 +282,11 @@ function productsMarkup() {
                 <b>${money(p.price)} <small>/ ${escapeHtml(p.unit)}</small></b>
 
                 <div>
-                  ${archived
-                    ? `<button class="icon-action" data-restore-product="${p.id}" title="恢复商品">↶</button>`
-                    : `
-                      <button class="icon-action" data-edit-product="${p.id}" title="编辑商品">✎</button>
-                      <button class="icon-action" data-toggle-product="${p.id}" title="上下架">${p.active === false ? '↥' : '⊖'}</button>
-                      <button class="icon-action" data-delete-product="${p.id}" title="归档商品">🗑</button>
-                    `
-                  }
+                 ${`
+  <button class="icon-action" data-edit-product="${p.id}" title="编辑商品">✎</button>
+  <button class="icon-action" data-toggle-product="${p.id}" title="上下架">${p.active === false ? '↥' : '⊖'}</button>
+  <button class="icon-action" data-delete-product="${p.id}" title="永久删除商品">🗑</button>
+`}
                 </div>
               </div>
             </div>
