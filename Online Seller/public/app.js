@@ -73,7 +73,28 @@ function renderProducts() {
     </article>`;
   }).join('') : `<div class="no-products"><span>🧺</span><b>这个分类暂时没有商品</b><small>店主正在准备新鲜好物</small></div>`;
 }
+// 商品图片放大弹窗
+function openProductImage(src, alt = '') {
+  const overlay = document.createElement('div');
+  overlay.className = 'product-image-modal';
+  overlay.innerHTML = `
+    <button class="product-image-close" aria-label="关闭">&times;</button>
+    <img src="${src}" alt="">
+  `;
 
+  overlay.querySelector('img').alt = alt;
+
+  overlay.addEventListener('click', (event) => {
+    if (
+      event.target === overlay ||
+      event.target.classList.contains('product-image-close')
+    ) {
+      overlay.remove();
+    }
+  });
+
+  document.body.appendChild(overlay);
+}
 function cartProducts() {
   return [...state.cart.entries()].map(([id, quantity]) => ({ product: state.products.find(p => p.id === id), quantity })).filter(row => row.product);
 }
