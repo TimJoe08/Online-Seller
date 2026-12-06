@@ -483,3 +483,54 @@
     background: #E8C96F !important;
     color: #5C471A !important;
 }
+/* 收款二维码全屏放大 */
+.payment-qr-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(0, 0, 0, 0.94);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.payment-qr-fullscreen img {
+  display: block;
+  max-width: 95vw;
+  max-height: 82vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  background: white;
+  padding: 8px;
+  border-radius: 8px;
+  user-select: auto;
+  -webkit-user-select: auto;
+  -webkit-touch-callout: default;
+}
+
+.payment-qr-close {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  color: white;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+.payment-qr-fullscreen small {
+  color: white;
+  margin-top: 18px;
+  font-size: 13px;
+}
+
+.clickable-payment-qr {
+  cursor: zoom-in;
+}
