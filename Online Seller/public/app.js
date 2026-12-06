@@ -95,6 +95,30 @@ function openProductImage(src, alt = '') {
 
   document.body.appendChild(overlay);
 }
+// 收款二维码全屏放大
+function openPaymentQr(src, alt = '') {
+  const overlay = document.createElement('div');
+  overlay.className = 'payment-qr-fullscreen';
+
+  overlay.innerHTML = `
+    <button class="payment-qr-close" aria-label="关闭">&times;</button>
+    <img src="${src}" alt="">
+    <small>长按二维码可尝试保存图片</small>
+  `;
+
+  overlay.querySelector('img').alt = alt;
+
+  overlay.addEventListener('click', event => {
+    if (
+      event.target === overlay ||
+      event.target.classList.contains('payment-qr-close')
+    ) {
+      overlay.remove();
+    }
+  });
+
+  document.body.appendChild(overlay);
+}
 // 点击商品图片时打开大图
 document.addEventListener('click', function (event) {
   const img = event.target.closest('.product-image img');
