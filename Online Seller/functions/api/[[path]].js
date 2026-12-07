@@ -16,15 +16,27 @@ const encodeImagePath = key => key ? `/uploads/${encodeURIComponent(key)}` : '';
 
 function publicShop(row) {
   if (!row) return null;
+
+  let categoryDiscounts = {};
+
+  try {
+    categoryDiscounts = JSON.parse(row.categoryDiscounts || '{}');
+  } catch {
+    categoryDiscounts = {};
+  }
+
   return {
-    id: row.id, slug: row.slug, name: row.name, tagline: row.tagline,
-    address: row.address, merchantName: row.merchantName,
-   paymentQrDataUrl: row.paymentQrDataUrl || '',
-exchangeRate: Number(row.exchangeRate || 1.61),
-    discountRate: Number(row.discountRate ?? 1)
+    id: row.id,
+    slug: row.slug,
+    name: row.name,
+    tagline: row.tagline,
+    address: row.address,
+    merchantName: row.merchantName,
+    paymentQrDataUrl: row.paymentQrDataUrl || '',
+    exchangeRate: Number(row.exchangeRate || 1.61),
+    categoryDiscounts
   };
 }
-
 function publicProduct(row) {
   return {
     id: row.id, name: row.name, category: row.category, price: Number(row.price),
