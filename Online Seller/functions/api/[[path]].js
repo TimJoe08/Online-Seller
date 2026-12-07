@@ -20,7 +20,8 @@ function publicShop(row) {
     id: row.id, slug: row.slug, name: row.name, tagline: row.tagline,
     address: row.address, merchantName: row.merchantName,
    paymentQrDataUrl: row.paymentQrDataUrl || '',
-exchangeRate: Number(row.exchangeRate || 1.61)
+exchangeRate: Number(row.exchangeRate || 1.61),
+    discountRate: Number(row.discountRate ?? 1)
   };
 }
 
