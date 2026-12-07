@@ -229,7 +229,20 @@ async function handleGet(request, env, path, url) {
     const result = await env.DB.prepare('SELECT * FROM products WHERE shopId = ? ORDER BY rowid DESC').bind(shop.id).all();
     return json({ products: (result.results || []).map(publicProduct) });
   }
-  if (path === '/api/admin/orders') return json({ orders: await allOrders(env.DB, shop.id) });
+  if (path === '/api/admin/orders') {
+  const orders = await allOrders(env.DB, shop.id);
+
+  const completedCountResult = await env.DB.prepare(
+    `SELECT COUNT(*) AS total
+     FROM orders
+     WHERE shopId = ? AND fulfillmentStatus = 'completed'`
+  ).bind(shop.id).first();
+
+  return json({
+    orders,
+    completedCount: Number(completedCountResult?.total || 0)
+  });
+}
   return fail('后台接口不存在', 404);
 }
 
