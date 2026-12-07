@@ -458,7 +458,7 @@ function storeMarkup() {
   <h3>商品分类折扣</h3>
   <p>每个分类可以独立设置折扣，未设置则按原价销售。</p>
 
-  ${[...new Set(state.products.map(p => p.category).filter(Boolean))].map(category => {
+  ${[...new Set(state.adminProducts.map(p => p.category).filter(Boolean))].map(category => {
     const rate = Number(state.shop.categoryDiscounts?.[category] ?? 1);
 
     return `
