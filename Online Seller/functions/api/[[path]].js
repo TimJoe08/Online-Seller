@@ -433,6 +433,7 @@ async function handlePost(request, env, path) {
     return result.sent ? json({ ok: true }) : fail('微信未确认收到通知，请检查 Webhook 后重试', 502);
   }
  const actionMatch = /^\/api\/admin\/orders\/([^/]+)\/(ship|confirm-payment|complete)$/.exec(path);
+  if (actionMatch) {
     const id = decodeURIComponent(actionMatch[1]);
     const action = actionMatch[2];
     const row = await env.DB.prepare('SELECT * FROM orders WHERE id = ? AND shopId = ?').bind(id, shop.id).first();
