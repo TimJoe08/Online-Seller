@@ -367,7 +367,26 @@ function overviewMarkup() {
 
 function ordersMarkup() {
   const orders = state.orders;
-  return `<div class="page-heading"><div><span class="eyebrow">ORDERS</span><h1>订单管理</h1><p>收到新订单提醒后，核对到账再确认收款。</p></div><button class="outline-button" id="refresh-orders">↻ 刷新订单</button></div><div class="filter-row"><button class="order-filter active" data-filter="all">全部订单 <span>${orders.length}</span></button><button class="order-filter" data-filter="pending">待确认收款 <span>${orders.filter(o => o.paymentStatus !== 'paid').length}</span></button><button class="order-filter" data-filter="paid">已收款 <span>${orders.filter(o => o.paymentStatus === 'paid').length}</span></button></div><div class="orders-list" id="orders-list">${orders.length ? orders.map(orderCard).join('') : `<div class="admin-card admin-empty"><span>🧺</span><b>暂无订单</b><small>顾客下单后会显示在这里。</small></div>`}</div>`;
+  return `<div class="page-heading"><div><span class="eyebrow">ORDERS</span><h1>订单管理</h1><p>收到新订单提醒后，核对到账再确认收款。</p></div><div style="display:flex;gap:8px;flex-wrap:wrap;">
+  <button class="outline-button" id="export-orders-pdf">
+    ↓ 导出订单 PDF
+  </button>
+  <button class="outline-button" id="refresh-orders">
+    ↻ 刷新订单
+  </button>
+</div></div>
+
+<div class="admin-card" style="margin-bottom:16px;padding:16px;">
+  <span>已完成订单数量</span>
+  <b style="font-size:26px;margin-left:12px;">
+    ${Number(state.completedCount || 0)}
+  </b>
+  <small style="display:block;color:#888;margin-top:5px;">
+    达到 50 条时提醒导出，达到 60 条时启动清理确认流程。
+  </small>
+</div>
+
+<div class="filter-row"><button class="order-filter active" data-filter="all">全部订单 <span>${orders.length}</span></button><button class="order-filter" data-filter="pending">待确认收款 <span>${orders.filter(o => o.paymentStatus !== 'paid').length}</span></button><button class="order-filter" data-filter="paid">已收款 <span>${orders.filter(o => o.paymentStatus === 'paid').length}</span></button></div><div class="orders-list" id="orders-list">${orders.length ? orders.map(orderCard).join('') : `<div class="admin-card admin-empty"><span>🧺</span><b>暂无订单</b><small>顾客下单后会显示在这里。</small></div>`}</div>`;
 }
 function orderCard(order) {
   const [label, cls] = statusText(order);
