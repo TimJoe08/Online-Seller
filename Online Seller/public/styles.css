@@ -534,19 +534,3 @@
 .clickable-payment-qr {
   cursor: zoom-in;
 }
-.discounted-price {
-  margin-top: 8px;
-  color: #e53935;
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-.discounted-price b {
-  display: block;
-  font-weight: 600;
-}
-
-.discounted-price span {
-  font-size: 15px;
-  font-weight: 700;
-}
