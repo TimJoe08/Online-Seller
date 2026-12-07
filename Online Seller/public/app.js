@@ -73,13 +73,7 @@ function renderProducts() {
   <b>${money(p.price)}</b>
   <span>/ ${escapeHtml(p.unit)}</span>
 </div>
-<div class="discounted-price">
-  <b>折扣后价格（实际需要支付）：</b>
-  <span>
-    RM${(Number(p.price) * Number(state.shop?.discountRate ?? 1)).toFixed(2)}
-    / RMB${(Number(p.price) * Number(state.shop?.discountRate ?? 1) * Number(state.shop?.exchangeRate || 1.61)).toFixed(2)}
-  </span>
-</div></div>
+</div>
     </article>`;
   }).join('') : `<div class="no-products"><span>🧺</span><b>这个分类暂时没有商品</b><small>店主正在准备新鲜好物</small></div>`;
 }
