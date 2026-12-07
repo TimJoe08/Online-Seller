@@ -554,11 +554,45 @@ $$('[data-restore-product]').forEach(button => button.addEventListener('click', 
     toast(error.message);
   }
 }));
-  $('#shop-form')?.addEventListener('submit', async event => {
-    event.preventDefault(); const data = Object.fromEntries(new FormData(event.currentTarget).entries());
-    try { const result = await api('/api/admin/shop', { method: 'PATCH', body: JSON.stringify(data) }); state.shop = { ...state.shop, ...result.shop }; $('#brand-name').textContent = state.shop.name; renderAdminPage(); toast('店铺资料已保存'); }
-    catch (error) { toast(error.message); }
+$('#shop-form')?.addEventListener('submit', async event => {
+  event.preventDefault();
+
+  const data = Object.fromEntries(
+    new FormData(event.currentTarget).entries()
+  );
+
+  // 收集每个分类的折扣率
+  const categoryDiscounts = {};
+
+  $$('[data-category-discount]').forEach(input => {
+    const category = input.dataset.categoryDiscount;
+    const rate = Number(input.value);
+
+    if (!Number.isFinite(rate) || rate <= 0 || rate > 1) {
+      throw new Error(`「${category}」折扣必须大于 0 且不能超过 1`);
+    }
+
+    categoryDiscounts[category] = rate;
   });
+
+  data.categoryDiscounts = categoryDiscounts;
+
+  try {
+    const result = await api('/api/admin/shop', {
+      method: 'PATCH',
+      body: JSON.stringify(data)
+    });
+
+    state.shop = { ...state.shop, ...result.shop };
+
+    $('#brand-name').textContent = state.shop.name;
+
+    renderAdminPage();
+    toast('店铺资料及分类折扣已保存');
+  } catch (error) {
+    toast(error.message);
+  }
+});
   $('#copy-link')?.addEventListener('click', async () => { try { await navigator.clipboard.writeText($('#share-url').value); toast('店铺链接已复制'); } catch { $('#share-url').select(); document.execCommand('copy'); toast('店铺链接已复制'); } });
   $('#download-qr')?.addEventListener('click', async () => {
     const img = $('.store-qr-frame img');
