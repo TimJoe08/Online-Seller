@@ -437,11 +437,31 @@ async function handlePost(request, env, path) {
     const action = actionMatch[2];
     const row = await env.DB.prepare('SELECT * FROM orders WHERE id = ? AND shopId = ?').bind(id, shop.id).first();
     if (!row) return fail('订单不存在', 404);
-    if (action === 'ship') {
-      if (row.paymentStatus !== 'paid') return fail('收款确认后才能发货', 409);
-      await env.DB.prepare(`UPDATE orders SET fulfillmentStatus='shipped', shippedAt=? WHERE id=? AND shopId=?`)
-        .bind(isoNow(), id, shop.id).run();
-    } else {
+   if (action === 'ship') {
+  if (row.paymentStatus !== 'paid') {
+    return fail('收款确认后才能发货', 409);
+  }
+
+  await env.DB.prepare(
+    `UPDATE orders SET fulfillmentStatus='shipped', shippedAt=? WHERE id=? AND shopId=?`
+  ).bind(isoNow(), id, shop.id).run();
+
+} else if (action === 'complete') {
+
+  // 只有已付款、已发货的订单才能完成
+  if (row.paymentStatus !== 'paid') {
+    return fail('只有已确认收款的订单才能完成', 409);
+  }
+
+  if (row.fulfillmentStatus !== 'shipped') {
+    return fail('只有已发货的订单才能标记为完成', 409);
+  }
+
+  await env.DB.prepare(
+    `UPDATE orders SET fulfillmentStatus='completed' WHERE id=? AND shopId=? AND fulfillmentStatus='shipped'`
+  ).bind(id, shop.id).run();
+
+} else {
       if (!['awaiting_transfer', 'awaiting_confirmation'].includes(row.paymentStatus)) return fail('该订单当前不能确认收款', 409);
       const claim = await env.DB.prepare(`UPDATE orders SET paymentStatus='confirming' WHERE id=? AND shopId=? AND paymentStatus IN ('awaiting_transfer','awaiting_confirmation')`)
         .bind(id, shop.id).run();
