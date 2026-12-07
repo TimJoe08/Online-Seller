@@ -336,7 +336,9 @@ async function checkAdminSession() {
 
 async function loadAdminData() {
   const [productsResult, ordersResult] = await Promise.all([api('/api/admin/products'), api('/api/admin/orders')]);
-  state.adminProducts = productsResult.products; state.orders = ordersResult.orders;
+ state.adminProducts = productsResult.products;
+state.orders = ordersResult.orders;
+state.completedCount = Number(ordersResult.completedCount || 0);
   $('#pending-badge').textContent = state.orders.filter(o => o.paymentStatus !== 'paid').length;
 }
 
