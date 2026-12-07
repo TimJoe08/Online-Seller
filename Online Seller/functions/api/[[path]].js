@@ -453,12 +453,19 @@ async function handlePatch(request, env, path) {
 if (!Number.isFinite(exchangeRate) || exchangeRate <= 0) {
   return fail('汇率必须是大于 0 的有效数字');
 }
+    const discountRate = payload.discountRate !== undefined
+  ? Number(payload.discountRate)
+  : Number(shop.discountRate ?? 1);
+
+if (!Number.isFinite(discountRate) || discountRate <= 0 || discountRate > 1) {
+  return fail('折扣必须大于 0 且不能超过 1');
+}
     const name = payload.name ? String(payload.name).trim().slice(0, 80) : shop.name;
     const tagline = payload.tagline ? String(payload.tagline).trim().slice(0, 120) : shop.tagline;
     const address = payload.address ? String(payload.address).trim().slice(0, 120) : shop.address;
-    await env.DB.prepare(`UPDATE shops SET name=?, tagline=?, address=?, paymentQrDataUrl=?, wechatWebhook=?, exchangeRate=? WHERE id=?`)
-  .bind(name, tagline, address, paymentQrDataUrl, webhook, exchangeRate, shop.id).run();
-   return json({ shop: publicShop({ ...shop, name, tagline, address, paymentQrDataUrl, exchangeRate }), wechatConfigured: Boolean(webhook) });
+    await env.DB.prepare(`UPDATE shops SET name=?, tagline=?, address=?, paymentQrDataUrl=?, wechatWebhook=?, exchangeRate=?, discountRate=? WHERE id=?`)
+   .bind(name, tagline, address, paymentQrDataUrl, webhook, exchangeRate, discountRate, shop.id).run();
+  return json({ shop: publicShop({ ...shop, name, tagline, address, paymentQrDataUrl, exchangeRate, discountRate }), wechatConfigured: Boolean(webhook) });
   }
   return fail('后台接口不存在', 404);
 }
