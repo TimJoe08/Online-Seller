@@ -562,6 +562,7 @@ $('#shop-form')?.addEventListener('submit', async event => {
   );
 
   // 收集每个分类的折扣率
+   try {
   const categoryDiscounts = {};
 
   $$('[data-category-discount]').forEach(input => {
@@ -577,7 +578,6 @@ $('#shop-form')?.addEventListener('submit', async event => {
 
   data.categoryDiscounts = categoryDiscounts;
 
-  try {
     const result = await api('/api/admin/shop', {
       method: 'PATCH',
       body: JSON.stringify(data)
