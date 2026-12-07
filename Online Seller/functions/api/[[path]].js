@@ -277,15 +277,34 @@ async function createOrder(payload, env) {
   }
   const items = [];
   let subtotalCents = 0;
-  for (const [productId, quantity] of requested) {
+ const discountRate = Number(shop.discountRate ?? 1);
+
+if (!Number.isFinite(discountRate) || discountRate <= 0 || discountRate > 1) {
+  return fail('店铺折扣设置无效，请联系商家');
+}
+
+for (const [productId, quantity] of requested) {
   const product = await env.DB.prepare('SELECT * FROM products WHERE id = ? AND shopId = ? AND active = 1 AND isArchived = 0')
-      .bind(productId, shop.id).first();
-    if (!product) return fail('商品信息已变化，请重新确认购物车');
-    if (quantity > Number(product.stock)) return fail(`${product.name} 库存不足`, 409);
-    const unitCents = cents(product.price);
-    subtotalCents += unitCents * quantity;
-    items.push({ productId: product.id, name: product.name, unit: product.unit, quantity, unitPrice: unitCents / 100, lineTotal: unitCents * quantity / 100, emoji: product.emoji });
-  }
+    .bind(productId, shop.id).first();
+
+  if (!product) return fail('商品信息已变化，请重新确认购物车');
+  if (quantity > Number(product.stock)) return fail(`${product.name} 库存不足`, 409);
+
+  const originalUnitCents = cents(product.price);
+  const unitCents = Math.round(originalUnitCents * discountRate);
+
+  subtotalCents += unitCents * quantity;
+
+  items.push({
+    productId: product.id,
+    name: product.name,
+    unit: product.unit,
+    quantity,
+    unitPrice: unitCents / 100,
+    lineTotal: unitCents * quantity / 100,
+    emoji: product.emoji
+  });
+}
     const exchangeRate = Number(shop.exchangeRate || 1.61);
 
   if (!Number.isFinite(exchangeRate) || exchangeRate <= 0) {
