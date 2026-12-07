@@ -275,20 +275,52 @@ async function createOrder(payload, env) {
     if (combined > 99) return fail('单件商品最多订购 99 件');
     requested.set(productId, combined);
   }
-  const items = [];
-  let subtotalCents = 0;
- const discountRate = Number(shop.discountRate ?? 1);
+ const items = [];
+let subtotalCents = 0;
 
-if (!Number.isFinite(discountRate) || discountRate <= 0 || discountRate > 1) {
-  return fail('店铺折扣设置无效，请联系商家');
+// 读取商家设置的分类折扣
+let categoryDiscounts = {};
+
+try {
+  categoryDiscounts = JSON.parse(shop.categoryDiscounts || '{}');
+} catch {
+  return fail('分类折扣设置无效，请联系商家');
+}
+
+if (
+  !categoryDiscounts ||
+  typeof categoryDiscounts !== 'object' ||
+  Array.isArray(categoryDiscounts)
+) {
+  return fail('分类折扣设置无效，请联系商家');
 }
 
 for (const [productId, quantity] of requested) {
-  const product = await env.DB.prepare('SELECT * FROM products WHERE id = ? AND shopId = ? AND active = 1 AND isArchived = 0')
-    .bind(productId, shop.id).first();
+  const product = await env.DB.prepare(
+    'SELECT * FROM products WHERE id = ? AND shopId = ? AND active = 1 AND isArchived = 0'
+  )
+    .bind(productId, shop.id)
+    .first();
 
   if (!product) return fail('商品信息已变化，请重新确认购物车');
-  if (quantity > Number(product.stock)) return fail(`${product.name} 库存不足`, 409);
+  if (quantity > Number(product.stock)) {
+    return fail(`${product.name} 库存不足`, 409);
+  }
+
+  // 根据商品所属分类读取折扣，未设置则按原价计算
+  const rawRate = categoryDiscounts[product.category];
+  const discountRate =
+    rawRate === undefined || rawRate === null || rawRate === ''
+      ? 1
+      : Number(rawRate);
+
+  if (
+    !Number.isFinite(discountRate) ||
+    discountRate <= 0 ||
+    discountRate > 1
+  ) {
+    return fail(`「${product.category}」分类折扣设置无效，请联系商家`);
+  }
 
   const originalUnitCents = cents(product.price);
   const unitCents = Math.round(originalUnitCents * discountRate);
