@@ -517,19 +517,54 @@ async function handlePatch(request, env, path) {
 if (!Number.isFinite(exchangeRate) || exchangeRate <= 0) {
   return fail('汇率必须是大于 0 的有效数字');
 }
-    const discountRate = payload.discountRate !== undefined
-  ? Number(payload.discountRate)
-  : Number(shop.discountRate ?? 1);
+  let categoryDiscounts = {};
 
-if (!Number.isFinite(discountRate) || discountRate <= 0 || discountRate > 1) {
-  return fail('折扣必须大于 0 且不能超过 1');
+try {
+  categoryDiscounts =
+    payload.categoryDiscounts !== undefined
+      ? payload.categoryDiscounts
+      : JSON.parse(shop.categoryDiscounts || '{}');
+} catch {
+  return fail('分类折扣设置格式无效');
+}
+
+if (
+  !categoryDiscounts ||
+  typeof categoryDiscounts !== 'object' ||
+  Array.isArray(categoryDiscounts)
+) {
+  return fail('分类折扣设置格式无效');
+}
+
+for (const [category, value] of Object.entries(categoryDiscounts)) {
+  const rate = Number(value);
+
+  if (
+    !category.trim() ||
+    !Number.isFinite(rate) ||
+    rate <= 0 ||
+    rate > 1
+  ) {
+    return fail(`「${category}」分类折扣必须大于 0 且不能超过 1`);
+  }
 }
     const name = payload.name ? String(payload.name).trim().slice(0, 80) : shop.name;
     const tagline = payload.tagline ? String(payload.tagline).trim().slice(0, 120) : shop.tagline;
     const address = payload.address ? String(payload.address).trim().slice(0, 120) : shop.address;
-    await env.DB.prepare(`UPDATE shops SET name=?, tagline=?, address=?, paymentQrDataUrl=?, wechatWebhook=?, exchangeRate=?, discountRate=? WHERE id=?`)
-   .bind(name, tagline, address, paymentQrDataUrl, webhook, exchangeRate, discountRate, shop.id).run();
-  return json({ shop: publicShop({ ...shop, name, tagline, address, paymentQrDataUrl, exchangeRate, discountRate }), wechatConfigured: Boolean(webhook) });
+   await env.DB.prepare(`UPDATE shops SET name=?, tagline=?, address=?, paymentQrDataUrl=?, wechatWebhook=?, exchangeRate=?, categoryDiscounts=? WHERE id=?`)
+   .bind(name, tagline, address, paymentQrDataUrl, webhook, exchangeRate, JSON.stringify(categoryDiscounts), shop.id).run();
+  return json({
+  shop: publicShop({
+    ...shop,
+    name,
+    tagline,
+    address,
+    paymentQrDataUrl,
+    exchangeRate,
+    categoryDiscounts: JSON.stringify(categoryDiscounts)
+  }),
+  wechatConfigured: Boolean(webhook)
+});
   }
   return fail('后台接口不存在', 404);
 }
