@@ -585,56 +585,6 @@ $('#export-orders-pdf')?.addEventListener('click', () => {
   toast('已完成订单 PDF 已导出');
 });
 
-    order => order.fulfillmentStatus === 'completed'
-  );
-
-  if (!completedOrders.length) {
-    return toast('目前没有已完成的订单可以导出');
-  }
-
-  if (!window.jspdf || !window.jspdf.jsPDF) {
-    return toast('PDF 工具加载失败，请刷新页面后重试');
-  }
-
-  const { jsPDF } = window.jspdf;
-  const doc = new jsPDF();
-
-  doc.setFont('helvetica');
-  doc.setFontSize(18);
-  doc.text('Completed Orders Report', 14, 20);
-
-  doc.setFontSize(10);
-  doc.text(`Total completed orders: ${completedOrders.length}`, 14, 30);
-
-  let y = 42;
-
-  completedOrders.forEach((order, index) => {
-    if (y > 270) {
-      doc.addPage();
-      y = 20;
-    }
-
-    doc.setFontSize(11);
-    doc.text(`Order ${index + 1}: ${String(order.id)}`, 14, y);
-    y += 7;
-
-    doc.setFontSize(9);
-    doc.text(`Date: ${String(order.createdAt || '-')}`, 14, y);
-    y += 6;
-
-    doc.text(`Customer: ${String(order.customerName || '-')}`, 14, y);
-    y += 6;
-
-    doc.text(`Amount: RM ${String(order.total || 0)}`, 14, y);
-    y += 6;
-
-    doc.text('Status: Completed', 14, y);
-    y += 10;
-  });
-
-  doc.save('completed-orders.pdf');
-  toast('已完成订单 PDF 已导出');
-});
   $$('.order-filter').forEach(button => button.addEventListener('click', () => {
     $$('.order-filter').forEach(b => b.classList.toggle('active', b === button));
     const filter = button.dataset.filter;
