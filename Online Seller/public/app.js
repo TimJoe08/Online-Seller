@@ -140,23 +140,74 @@ document.addEventListener('click', function (event) {
 
   openPaymentQr(img.src, img.alt);
 });
+function categoryDiscountRate(category) {
+  const map = state.shop?.categoryDiscounts || {};
+  const rate = Number(map[category]);
+
+  if (!Number.isFinite(rate) || rate <= 0 || rate > 1) {
+    return 1;
+  }
+
+  return rate;
+}
+
+function discountedPrice(product) {
+  return Number(product.price || 0) *
+    categoryDiscountRate(product.category);
+}
+
+function hasCategoryDiscount(product) {
+  return categoryDiscountRate(product.category) < 1;
+}
 function cartProducts() {
   return [...state.cart.entries()].map(([id, quantity]) => ({ product: state.products.find(p => p.id === id), quantity })).filter(row => row.product);
 }
 function renderCart() {
   const lines = cartProducts();
   const count = lines.reduce((sum, row) => sum + row.quantity, 0);
- const discountRate = Number(state.shop?.discountRate ?? 1);
-const total = lines.reduce((sum, row) => sum + Number(row.product.price) * discountRate * row.quantity, 0);
+
+  const total = lines.reduce(
+    (sum, row) => sum + discountedPrice(row.product) * row.quantity,
+    0
+  );
+
   $('#cart-count').textContent = count;
   $('#panel-count').textContent = `(${count})`;
   $('#empty-cart').classList.toggle('hidden', count > 0);
   $('#cart-summary').classList.toggle('hidden', count === 0);
-  $('#cart-lines').innerHTML = lines.map(({ product: p, quantity }) => `<div class="cart-line"><span class="cart-line-emoji">${escapeHtml(p.emoji || '🛍️')}</span><div class="cart-line-main"><b>${escapeHtml(p.name)}</b><small>
-  <s>${money(p.price)}</s>
-  <b class="discounted-cart-price">${money(Number(p.price) * Number(state.shop?.discountRate ?? 1))}</b>
-  / ${escapeHtml(p.unit)}
-</small></div><div class="quantity-stepper"><button data-qty="${p.id}" data-delta="-1" aria-label="减少">−</button><span>${quantity}</span><button data-qty="${p.id}" data-delta="1" aria-label="增加">+</button></div></div>`).join('');
+
+  $('#cart-lines').innerHTML = lines.map(({ product: p, quantity }) => {
+    const isDiscounted = hasCategoryDiscount(p);
+    const unitPrice = discountedPrice(p);
+
+    return `
+      <div class="cart-line">
+        <span class="cart-line-emoji">${escapeHtml(p.emoji || '🛍️')}</span>
+
+        <div class="cart-line-main">
+          <b>${escapeHtml(p.name)}</b>
+
+          <small>
+            ${isDiscounted
+              ? `<s>${money(p.price)}</s>
+                 <b class="discounted-cart-price" style="color:#1b8a4b;">
+                   ${money(unitPrice)}
+                 </b>`
+              : `<b>${money(unitPrice)}</b>`
+            }
+            / ${escapeHtml(p.unit)}
+          </small>
+        </div>
+
+        <div class="quantity-stepper">
+          <button data-qty="${p.id}" data-delta="-1" aria-label="减少">−</button>
+          <span>${quantity}</span>
+          <button data-qty="${p.id}" data-delta="1" aria-label="增加">+</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+
   $('#subtotal').textContent = money(total);
   $('#cart-total').textContent = money(total);
 }
@@ -184,8 +235,10 @@ function showModal(html, className = '') {
 function openCheckout() {
   const lines = cartProducts();
   if (!lines.length) return toast('先选几样喜欢的商品吧');
-const discountRate = Number(state.shop?.discountRate ?? 1);
-const total = lines.reduce((sum, row) => sum + Number(row.product.price) * discountRate * row.quantity, 0);
+const total = lines.reduce(
+  (sum, row) => sum + discountedPrice(row.product) * row.quantity,
+  0
+);
   showModal(`<button class="modal-close" data-close>×</button><span class="eyebrow">A FEW DETAILS</span><h2>填写配送信息</h2><p class="modal-lede">不用注册，留个收货方式就可以。</p><form id="checkout-form" class="checkout-form"><label>收货人<input name="customerName" required maxlength="80" placeholder="怎么称呼你"></label><label>联系电话<input name="phone" required maxlength="40" inputmode="tel" placeholder="方便店主联系你"></label><label>配送地址<textarea name="address" required maxlength="500" rows="3" placeholder="街道、楼栋、门牌号"></textarea></label><p class="customer-data-note">提交订单后，店主会收到订单和配送信息；若店铺已开启微信通知，也会同步发送到商家的企业微信群。</p><div class="checkout-total-row"><span>订单合计</span><b>${money(total)} / RMB${(total * Number(state.shop.exchangeRate || 1.61)).toFixed(2)}</b></div><div class="direct-pay-note"><span>↗</span><span><b>直接向商家付款</b><small>下单后展示商家收款码，不经过平台代收。</small></span></div><button class="primary-button" type="submit">确认订单并查看收款码 <span>→</span></button></form>`);
   $('#checkout-form').addEventListener('submit', submitOrder);
 }
