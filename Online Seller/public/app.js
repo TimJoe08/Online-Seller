@@ -509,8 +509,82 @@ function wireAdminActions() {
   $$('[data-page]', $('#admin-content')).forEach(button => button.addEventListener('click', () => { state.adminPage = button.dataset.page; renderAdminPage(); }));
   $('#refresh-orders')?.addEventListener('click', async () => { try { await loadAdminData(); renderAdminPage(); toast('订单已更新'); } catch (e) { toast(e.message); } });
   // 导出已完成订单 PDF
+
+// 导出已完成订单 PDF
 $('#export-orders-pdf')?.addEventListener('click', () => {
   const completedOrders = state.orders.filter(
+    order => order.fulfillmentStatus === 'completed'
+  );
+
+  if (!completedOrders.length) {
+    return toast('目前没有已完成的订单可以导出');
+  }
+
+  if (!window.jspdf || !window.jspdf.jsPDF) {
+    return toast('PDF 工具加载失败，请刷新页面后重试');
+  }
+
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+
+  doc.setFont('helvetica');
+  doc.setFontSize(18);
+  doc.text('Completed Orders Report', 14, 20);
+
+  doc.setFontSize(10);
+  doc.text(`Total completed orders: ${completedOrders.length}`, 14, 30);
+
+  let y = 42;
+
+  completedOrders.forEach((order, index) => {
+    if (y > 245) {
+      doc.addPage();
+      y = 20;
+    }
+
+    doc.setFontSize(12);
+    doc.text(`Order ${index + 1}: ${String(order.id)}`, 14, y);
+    y += 8;
+
+    doc.setFontSize(9);
+    doc.text(`Date: ${String(dateText(order.createdAt))}`, 14, y);
+    y += 6;
+    doc.text(`Customer: ${String(order.customerName || '-')} (${String(order.guest || '-')})`, 14, y);
+    y += 6;
+    doc.text(`Phone: ${String(order.phone || '-')}`, 14, y);
+    y += 6;
+
+    const addressLines = doc.splitTextToSize(
+      `Address: ${String(order.address || '-')}`, 180
+    );
+    doc.text(addressLines, 14, y);
+    y += addressLines.length * 5 + 3;
+
+    doc.text('Items:', 14, y);
+    y += 6;
+
+    order.items.forEach(item => {
+      if (y > 275) {
+        doc.addPage();
+        y = 20;
+      }
+
+      const itemText = `${String(item.name)} x ${item.quantity} - RM ${Number(item.lineTotal || 0).toFixed(2)}`;
+      const lines = doc.splitTextToSize(itemText, 180);
+      doc.text(lines, 18, y);
+      y += lines.length * 5 + 2;
+    });
+
+    y += 3;
+    doc.setFontSize(11);
+    doc.text(`Order Total: RM ${Number(order.total || 0).toFixed(2)}`, 14, y);
+    y += 12;
+  });
+
+  doc.save('completed-orders.pdf');
+  toast('已完成订单 PDF 已导出');
+});
+
     order => order.fulfillmentStatus === 'completed'
   );
 
