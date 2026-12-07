@@ -495,7 +495,18 @@ function wireAdminActions() {
     button.disabled = true;
     try {
       await api(`/api/admin/orders/${encodeURIComponent(button.dataset.id)}/${button.dataset.orderAction}`, { method: 'POST', body: '{}' });
-      await loadAdminData(); renderAdminPage(); toast(button.dataset.orderAction === 'ship' ? '订单已标记为发货' : '已确认收款，可以安排备货');
+     await loadAdminData();
+renderAdminPage();
+
+const action = button.dataset.orderAction;
+
+toast(
+  action === 'ship'
+    ? '订单已标记为发货'
+    : action === 'complete'
+      ? '订单已完成'
+      : '已确认收款，可以安排备货'
+);
     } catch (error) { toast(error.message); button.disabled = false; }
   }));
   $('#add-product')?.addEventListener('click', () => openProductEditor());
