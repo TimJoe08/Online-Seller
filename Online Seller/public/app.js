@@ -220,7 +220,9 @@ const discountPercent = Math.round(discountRate * 100);
   const notice = notification.sent ? '已在顾客提交订单时通知商家企业微信群。' : notification.configured ? '订单已保存，但企业微信通知发送失败；商家可在后台查看订单。' : '订单已保存；商家尚未配置企业微信通知。';
   showModal(`<button class="modal-close" data-close>×</button><span class="eyebrow">ORDER ${escapeHtml(order.id)}</span><h2>请向商家付款</h2><p class="modal-lede">转账金额请与订单合计一致。款项直接进入商家账户。</p><div class="order-notice-status ${notification.sent ? 'sent' : ''}">${escapeHtml(notice)}</div><div class="payment-order-amount">
   <small>商品原价</small>
-  <b>${money(originalTotal)}</b>
+  <span style="display:block; position:static; color:#718078; font-size:15px; font-weight:500; margin:6px 0;">
+  ${money(originalTotal)}
+</span>
   <small>全店折扣：${discountPercent}%</small>
   <small style="color:#e53935;font-weight:700;">折扣后实际应付金额</small>
   <b style="color:#e53935;font-size:24px;">
