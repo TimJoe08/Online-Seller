@@ -607,6 +607,46 @@ async function handleDelete(request, env, path) {
   const auth = await ensureMerchant(request, env);
   if (auth.response) return auth.response;
 
+  // 清理当前商家的已完成订单
+  if (path === '/api/admin/orders/cleanup') {
+
+    // 先统计当前商家的已完成订单
+    const countResult = await env.DB.prepare(
+      `SELECT COUNT(*) AS total
+       FROM orders
+       WHERE shopId = ? AND fulfillmentStatus = 'completed'`
+    ).bind(auth.shop.id).first();
+
+    const completedCount = Number(countResult?.total || 0);
+
+    // 必须达到 60 条才能清理
+    if (completedCount < 60) {
+      return fail('已完成订单不足 60 条，暂时不能清理', 409);
+    }
+
+    // 先删除已完成订单的商品明细，再删除订单本身
+    await env.DB.batch([
+      env.DB.prepare(
+        `DELETE FROM order_items
+         WHERE shopId = ?
+         AND orderId IN (
+           SELECT id FROM orders
+           WHERE shopId = ? AND fulfillmentStatus = 'completed'
+         )`
+      ).bind(auth.shop.id, auth.shop.id),
+
+      env.DB.prepare(
+        `DELETE FROM orders
+         WHERE shopId = ? AND fulfillmentStatus = 'completed'`
+      ).bind(auth.shop.id)
+    ]);
+
+    return json({
+      ok: true,
+      deleted: completedCount
+    });
+  }
+  
   const match = /^\/api\/admin\/products\/([^/]+)$/.exec(path);
   if (!match) return fail('后台接口不存在', 404);
 
