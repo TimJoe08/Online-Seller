@@ -39,6 +39,16 @@
 
       <section class="shop-section wrap" id="products">
         <div class="section-heading"><div><span class="eyebrow">THE GOOD STUFF</span><h2>今天想吃点什么？</h2><p>好食材，让每一次品尝都更有滋味。</p></div><button class="view-all" id="view-all">查看全部 <span>→</span></button></div>
+       <div class="product-search">
+  <span class="search-icon">⌕</span>
+  <input
+    type="search"
+    id="product-search-input"
+    placeholder="搜索商品名称、关键词..."
+    autocomplete="off"
+  >
+  <button type="button" id="clear-product-search" aria-label="清空搜索">×</button>
+</div>
         <div class="category-tabs" id="category-tabs"></div>
         <div class="product-layout"><div class="product-grid" id="product-grid"></div><aside class="cart-panel" id="cart-panel"><div class="cart-panel-head"><div><span class="eyebrow">YOUR BASKET</span><h3>我的购物袋 <span id="panel-count">(0)</span></h3></div><span class="basket-illustration">🧺</span></div><div class="cart-lines" id="cart-lines"></div><div class="empty-cart" id="empty-cart"><span>🥬</span><b>购物袋还是空的</b><small>加几样新鲜好物吧</small></div><div class="cart-summary hidden" id="cart-summary"><div class="summary-line"><span>商品小计</span><b id="subtotal">¥0.00</b></div><div class="summary-line muted"><span>配送</span><span>由商家确认</span></div><div class="summary-total"><span>合计</span><b id="cart-total">¥0.00</b></div><button class="checkout-button" id="checkout-button">去结账 <span>→</span></button><div class="secure-note">⌑ 商家直接收款 · 订单由店主配送</div></div></aside></div>
       </section>
