@@ -312,11 +312,28 @@ let selectedPaymentQr = 0;
   ${money(order.total)} / RMB${Number(order.rmbTotalSnapshot || 0).toFixed(2)}
 </b>
 <span>收款方：${escapeHtml(state.shop.name)}</span>
-</div><div class="merchant-pay-code ${qr ? '' : 'missing'}">
-  ${qr ? `
+</div><div class="merchant-pay-code ${paymentQrs.length ? '' : 'missing'}">
+  ${paymentQrs.length ? `
+    <div class="payment-account-options">
+      <b>请选择收款账户</b>
+      <div class="payment-account-list">
+        ${paymentQrs.map((qr, index) => `
+          <label class="payment-account-option">
+            <input
+              type="radio"
+              name="customer-payment-account"
+              value="${index}"
+              ${index === selectedPaymentQr ? 'checked' : ''}
+            >
+            <span>收款账户 ${index + 1}</span>
+          </label>
+        `).join('')}
+      </div>
+    </div>
     <img
-      src="${qr}"
-      alt="${escapeHtml(state.shop.name)}的收款二维码"
+      id="customer-payment-qr"
+      src="${paymentQrs[selectedPaymentQr]}"
+      alt="商家收款二维码"
       class="clickable-payment-qr"
     >
     <small>点击二维码放大，长按可尝试保存</small>
@@ -325,7 +342,7 @@ let selectedPaymentQr = 0;
     <b>商家尚未设置收款码</b>
     <small>请联系店主，或稍后再试</small>
   `}
-</div><div class="payment-howto"><span class="step-number">1</span><span>使用银行 App 或电子钱包扫描上方商家收款码</span><span class="step-number">2</span><span>商家已收到新订单提醒，付款后会自行核对到账</span></div><div class="payment-demo-note">此页面不会验证银行到账。店主核对收款后，订单才会进入备货。</div><button class="primary-button ${qr ? '' : 'disabled-button'}" id="report-transfer" ${qr ? '' : 'disabled'}>我已转账（可选）<span>→</span></button><button class="secondary-modal-button" data-close>稍后再付</button>`);
+</div><div class="payment-howto"><span class="step-number">1</span><span>使用银行 App 或电子钱包扫描上方商家收款码</span><span class="step-number">2</span><span>商家已收到新订单提醒，付款后会自行核对到账</span></div><div class="payment-demo-note">此页面不会验证银行到账。店主核对收款后，订单才会进入备货。</div><button class="primary-button ${paymentQrs.length ? '' : 'disabled-button'}" id="report-transfer" ${paymentQrs.length ? '' : 'disabled'}>我已转账（可选）<span>→</span></button><button class="secondary-modal-button" data-close>稍后再付</button>`);
   $('#report-transfer')?.addEventListener('click', async event => {
     const button = event.currentTarget; button.disabled = true; button.textContent = '正在通知店主…';
     try {
