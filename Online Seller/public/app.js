@@ -297,7 +297,14 @@ async function submitOrder(event) {
 }
 
 function openPayment(order, notification = {}) {
-  const qr = state.shop.paymentQrDataUrl;
+ const paymentQrs = [
+  state.shop.paymentQr1DataUrl || state.shop.paymentQrDataUrl || '',
+  state.shop.paymentQr2DataUrl || '',
+  state.shop.paymentQr3DataUrl || '',
+  state.shop.paymentQr4DataUrl || ''
+].filter(Boolean);
+
+let selectedPaymentQr = 0;
   const notice = notification.sent ? '已在顾客提交订单时通知商家企业微信群。' : notification.configured ? '订单已保存，但企业微信通知发送失败；商家可在后台查看订单。' : '订单已保存；商家尚未配置企业微信通知。';
   showModal(`<button class="modal-close" data-close>×</button><span class="eyebrow">ORDER ${escapeHtml(order.id)}</span><h2>请向商家付款</h2><p class="modal-lede">转账金额请与订单合计一致。款项直接进入商家账户。</p><div class="order-notice-status ${notification.sent ? 'sent' : ''}">${escapeHtml(notice)}</div><div class="payment-order-amount">
  <small>实际应付金额</small>
