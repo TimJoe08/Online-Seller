@@ -542,6 +542,26 @@ async function handlePatch(request, env, path) {
         catch (error) { return fail(error.message || '收款二维码无效'); }
       }
     }
+        const paymentQrFields = {};
+
+    for (let i = 1; i <= 4; i++) {
+      const field = `paymentQr${i}DataUrl`;
+      let qr = shop[field] || (i === 1 ? shop.paymentQrDataUrl || '' : '');
+
+      if (typeof payload[field] === 'string') {
+        if (!payload[field]) {
+          qr = '';
+        } else {
+          try {
+            qr = await storeImage(payload[field]);
+          } catch (error) {
+            return fail(error.message || `第 ${i} 个收款二维码无效`);
+          }
+        }
+      }
+
+      paymentQrFields[field] = qr;
+    }
     let webhook = shop.wechatWebhook || '';
     if (typeof payload.wechatWebhook === 'string') {
       webhook = payload.wechatWebhook.trim();
