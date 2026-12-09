@@ -90,6 +90,24 @@ const products = state.products.filter(p => {
     </article>`;
   }).join('') : `<div class="no-products"><span>🧺</span><b>这个分类暂时没有商品</b><small>店主正在准备新鲜好物</small></div>`;
 }
+// 商品搜索功能
+$('#product-search-input')?.addEventListener('input', event => {
+  productSearchKeyword = event.target.value;
+  renderProducts();
+});
+
+// 清空搜索内容
+$('#clear-product-search')?.addEventListener('click', () => {
+  const searchInput = $('#product-search-input');
+
+  if (searchInput) {
+    searchInput.value = '';
+  }
+
+  productSearchKeyword = '';
+  renderProducts();
+});
+
 // 商品图片放大弹窗
 function openProductImage(src, alt = '') {
   const overlay = document.createElement('div');
