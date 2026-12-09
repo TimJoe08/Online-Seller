@@ -33,6 +33,10 @@ function publicShop(row) {
     address: row.address,
     merchantName: row.merchantName,
     paymentQrDataUrl: row.paymentQrDataUrl || '',
+    paymentQr1DataUrl: row.paymentQr1DataUrl || row.paymentQrDataUrl || '',
+paymentQr2DataUrl: row.paymentQr2DataUrl || '',
+paymentQr3DataUrl: row.paymentQr3DataUrl || '',
+paymentQr4DataUrl: row.paymentQr4DataUrl || '',
     exchangeRate: Number(row.exchangeRate || 1.61),
     categoryDiscounts
   };
