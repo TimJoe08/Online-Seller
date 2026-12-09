@@ -534,3 +534,42 @@
 .clickable-payment-qr {
   cursor: zoom-in;
 }
+
+/* 每日精选 - 商品搜索框 */
+.product-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  margin-bottom: 14px;
+  background: #fff;
+  border: 1px solid #e8ece7;
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+.product-search .search-icon {
+  font-size: 21px;
+  color: #7b8c7c;
+}
+
+.product-search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 13px;
+  color: #344638;
+}
+
+.product-search button {
+  border: none;
+  background: transparent;
+  color: #849084;
+  font-size: 21px;
+  cursor: pointer;
+}
