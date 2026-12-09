@@ -343,6 +343,17 @@ let selectedPaymentQr = 0;
     <small>请联系店主，或稍后再试</small>
   `}
 </div><div class="payment-howto"><span class="step-number">1</span><span>使用银行 App 或电子钱包扫描上方商家收款码</span><span class="step-number">2</span><span>商家已收到新订单提醒，付款后会自行核对到账</span></div><div class="payment-demo-note">此页面不会验证银行到账。店主核对收款后，订单才会进入备货。</div><button class="primary-button ${paymentQrs.length ? '' : 'disabled-button'}" id="report-transfer" ${paymentQrs.length ? '' : 'disabled'}>我已转账（可选）<span>→</span></button><button class="secondary-modal-button" data-close>稍后再付</button>`);
+   $$('input[name="customer-payment-account"]').forEach(input => {
+    input.addEventListener('change', () => {
+      const index = Number(input.value);
+      const selectedQr = paymentQrs[index];
+      const qrImage = $('#customer-payment-qr');
+
+      if (qrImage && selectedQr) {
+        qrImage.src = selectedQr;
+      }
+    });
+  });
   $('#report-transfer')?.addEventListener('click', async event => {
     const button = event.currentTarget; button.disabled = true; button.textContent = '正在通知店主…';
     try {
