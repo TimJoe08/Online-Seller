@@ -785,20 +785,61 @@ $('#shop-form')?.addEventListener('submit', async event => {
     try { const response = await fetch(img.src); const blob = await response.blob(); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `${state.shop.slug}-store-qr.png`; a.click(); URL.revokeObjectURL(url); }
     catch { window.open(img.src, '_blank', 'noopener'); }
   });
-  $('#payment-qr-file')?.addEventListener('change', async event => {
-    const file = event.target.files?.[0]; if (!file) return;
-    if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type) || file.size > 650 * 1024) return toast('请选择小于 650KB 的 PNG、JPG 或 WebP 图片');
+  $$('[data-payment-qr-file]').forEach(input => {
+  input.addEventListener('change', async event => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    const index = input.dataset.paymentQrFile;
+
+    if (
+      !['image/png', 'image/jpeg', 'image/webp'].includes(file.type) ||
+      file.size > 650 * 1024
+    ) {
+      return toast('请选择小于 650KB 的 PNG、JPG 或 WebP 图片');
+    }
+
     const reader = new FileReader();
+
     reader.onload = async () => {
-      try { const result = await api('/api/admin/shop', { method: 'PATCH', body: JSON.stringify({ paymentQrDataUrl: reader.result }) }); state.shop = { ...state.shop, ...result.shop }; renderAdminPage(); toast('收款二维码已保存'); }
-      catch (error) { toast(error.message); }
+      try {
+        const field = `paymentQr${index}DataUrl`;
+        const result = await api('/api/admin/shop', {
+          method: 'PATCH',
+          body: JSON.stringify({ [field]: reader.result })
+        });
+
+        state.shop = { ...state.shop, ...result.shop };
+        renderAdminPage();
+        toast(`收款账户 ${index} 二维码已保存`);
+      } catch (error) {
+        toast(error.message);
+      }
     };
+
     reader.readAsDataURL(file);
   });
-  $('#remove-payment-qr')?.addEventListener('click', async () => {
-    try { const result = await api('/api/admin/shop', { method: 'PATCH', body: JSON.stringify({ paymentQrDataUrl: '' }) }); state.shop = { ...state.shop, ...result.shop }; renderAdminPage(); toast('收款二维码已移除'); }
-    catch (error) { toast(error.message); }
+});
+
+$$('[data-remove-payment-qr]').forEach(button => {
+  button.addEventListener('click', async () => {
+    const index = button.dataset.removePaymentQr;
+    const field = `paymentQr${index}DataUrl`;
+
+    try {
+      const result = await api('/api/admin/shop', {
+        method: 'PATCH',
+        body: JSON.stringify({ [field]: '' })
+      });
+
+      state.shop = { ...state.shop, ...result.shop };
+      renderAdminPage();
+      toast(`收款账户 ${index} 二维码已移除`);
+    } catch (error) {
+      toast(error.message);
+    }
   });
+});
   $('#save-wechat-webhook')?.addEventListener('click', async () => {
     const webhook = $('#wechat-webhook').value.trim();
     if (!webhook) return toast('请先粘贴企业微信群机器人的 Webhook 地址');
