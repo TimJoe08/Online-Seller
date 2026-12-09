@@ -325,7 +325,7 @@ let selectedPaymentQr = 0;
               value="${index}"
               ${index === selectedPaymentQr ? 'checked' : ''}
             >
-            <span>收款账户 ${index + 1}</span>
+            <span>${index === 3 ? '联系方式' : `收款账户 ${index + 1}`}</span>
           </label>
         `).join('')}
       </div>
