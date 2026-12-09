@@ -62,8 +62,21 @@ function renderCategories() {
   $('#category-tabs').innerHTML = categories.map(category => `<button class="category-tab ${state.category === category ? 'active' : ''}" data-category="${escapeHtml(category)}">${escapeHtml(category)}${category === '全部' ? `<span>${state.products.length}</span>` : ''}</button>`).join('');
 }
 
+let productSearchKeyword = '';
 function renderProducts() {
-  const products = state.products.filter(p => state.category === '全部' || p.category === state.category);
+ const keyword = productSearchKeyword.trim().toLowerCase();
+
+const products = state.products.filter(p => {
+  const matchCategory = state.category === '全部' || p.category === state.category;
+
+  const matchKeyword =
+    !keyword ||
+    String(p.name || '').toLowerCase().includes(keyword) ||
+    String(p.description || '').toLowerCase().includes(keyword) ||
+    String(p.category || '').toLowerCase().includes(keyword);
+
+  return matchCategory && matchKeyword;
+});
   $('#product-grid').innerHTML = products.length ? products.map((p, index) => {
     const quantity = state.cart.get(p.id) || 0;
     const image = imageFor(p);
