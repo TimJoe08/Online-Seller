@@ -573,3 +573,81 @@
   font-size: 21px;
   cursor: pointer;
 }
+/* ===== 四个收款账户排版优化 ===== */
+
+.merchant-pay-code {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+  gap: 12px;
+  padding: 16px;
+}
+
+.payment-account-options {
+  width: 100%;
+  max-width: 360px;
+  box-sizing: border-box;
+  padding: 14px;
+  margin: 0 auto;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.payment-account-options > b {
+  display: block;
+  margin-bottom: 12px;
+}
+
+.payment-account-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 10px;
+}
+
+.payment-account-option {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  white-space: nowrap;
+  font-size: 14px;
+}
+
+.payment-account-option input {
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.merchant-pay-code .clickable-payment-qr {
+  display: block;
+  position: static;
+  width: 100%;
+  max-width: 280px;
+  max-height: 360px;
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+.merchant-pay-code > small {
+  text-align: center;
+}
+
+/* 手机屏幕适配 */
+@media (max-width: 480px) {
+  .payment-account-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .payment-account-option {
+    font-size: 13px;
+  }
+
+  .merchant-pay-code .clickable-payment-qr {
+    max-width: 240px;
+    max-height: 320px;
+  }
+}
