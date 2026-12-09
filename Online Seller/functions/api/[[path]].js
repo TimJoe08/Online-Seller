@@ -608,8 +608,45 @@ for (const [category, value] of Object.entries(categoryDiscounts)) {
     const name = payload.name ? String(payload.name).trim().slice(0, 80) : shop.name;
     const tagline = payload.tagline ? String(payload.tagline).trim().slice(0, 120) : shop.tagline;
     const address = payload.address ? String(payload.address).trim().slice(0, 120) : shop.address;
-   await env.DB.prepare(`UPDATE shops SET name=?, tagline=?, address=?, paymentQrDataUrl=?, wechatWebhook=?, exchangeRate=?, categoryDiscounts=? WHERE id=?`)
-   .bind(name, tagline, address, paymentQrDataUrl, webhook, exchangeRate, JSON.stringify(categoryDiscounts), shop.id).run();
+      // 保留旧版接口兼容：旧版单二维码对应第 1 个二维码
+    if (
+      typeof payload.paymentQrDataUrl === 'string' &&
+      typeof payload.paymentQr1DataUrl !== 'string'
+    ) {
+      paymentQrFields.paymentQr1DataUrl = paymentQrDataUrl;
+    }
+
+    // 同步旧字段，避免旧版付款页面失效
+    paymentQrDataUrl = paymentQrFields.paymentQr1DataUrl;
+
+    await env.DB.prepare(`
+      UPDATE shops SET
+        name=?,
+        tagline=?,
+        address=?,
+        paymentQrDataUrl=?,
+        paymentQr1DataUrl=?,
+        paymentQr2DataUrl=?,
+        paymentQr3DataUrl=?,
+        paymentQr4DataUrl=?,
+        wechatWebhook=?,
+        exchangeRate=?,
+        categoryDiscounts=?
+      WHERE id=?
+    `).bind(
+      name,
+      tagline,
+      address,
+      paymentQrDataUrl,
+      paymentQrFields.paymentQr1DataUrl,
+      paymentQrFields.paymentQr2DataUrl,
+      paymentQrFields.paymentQr3DataUrl,
+      paymentQrFields.paymentQr4DataUrl,
+      webhook,
+      exchangeRate,
+      JSON.stringify(categoryDiscounts),
+      shop.id
+    ).run();
   return json({
   shop: publicShop({
     ...shop,
@@ -617,6 +654,7 @@ for (const [category, value] of Object.entries(categoryDiscounts)) {
     tagline,
     address,
     paymentQrDataUrl,
+        ...paymentQrFields,
     exchangeRate,
     categoryDiscounts: JSON.stringify(categoryDiscounts)
   }),
