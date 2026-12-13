@@ -322,6 +322,9 @@ let selectedPaymentQr = 0;
   ${paymentQrs.length ? `
     <div class="payment-account-options">
       <b>请选择收款账户</b>
+      <p class="payment-contact-notice">
+  付款后请选择联系方式添加店主微信确认订单，否则订单可能失效
+      </p>
       <div class="payment-account-list">
         ${paymentQrs.map((qr, index) => `
           <label class="payment-account-option">
