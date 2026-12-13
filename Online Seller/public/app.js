@@ -414,13 +414,55 @@ async function checkAdminSession() {
 }
 
 async function loadAdminData() {
-  const [productsResult, ordersResult] = await Promise.all([api('/api/admin/products'), api('/api/admin/orders')]);
- state.adminProducts = productsResult.products;
-state.orders = ordersResult.orders;
-state.completedCount = Number(ordersResult.completedCount || 0);
-  $('#pending-badge').textContent = state.orders.filter(o => o.paymentStatus !== 'paid').length;
-}
+  const [productsResult, ordersResult] = await Promise.all([
+    api('/api/admin/products'),
+    api('/api/admin/orders')
+  ]);
 
+  state.adminProducts = productsResult.products;
+  state.orders = ordersResult.orders;
+  state.completedCount = Number(ordersResult.completedCount || 0);
+
+  $('#pending-badge').textContent =
+    state.orders.filter(o => o.paymentStatus !== 'paid').length;
+
+  // 每家店铺独立记录提醒状态
+  const reminderKey = `completed-orders-50-${state.shop.id}`;
+  const cleanupKey = `completed-orders-cleanup-${state.shop.id}`;
+
+  // 达到 50 条，提醒导出 PDF
+  if (state.completedCount >= 50 && state.completedCount < 60) {
+    if (!localStorage.getItem(reminderKey)) {
+      alert('提醒：已完成订单达到 50 条！请尽快导出订单 PDF 备份。');
+      localStorage.setItem(reminderKey, '1');
+    }
+  }
+
+  // 达到 60 条，自动清理已完成订单
+  if (state.completedCount >= 60) {
+    if (!localStorage.getItem(cleanupKey)) {
+      localStorage.setItem(cleanupKey, '1');
+
+      try {
+        const result = await api('/api/admin/orders/cleanup', {
+          method: 'DELETE'
+        });
+
+        alert(`已自动清理 ${result.deleted} 条已完成订单。`);
+
+        localStorage.removeItem(reminderKey);
+        localStorage.removeItem(cleanupKey);
+
+        // 重新读取订单
+        await loadAdminData();
+
+      } catch (error) {
+        localStorage.removeItem(cleanupKey);
+        toast(`订单自动清理失败：${error.message}`);
+      }
+    }
+  }
+}
 const adminLabels = { overview: '经营概览', orders: '订单管理', products: '商品管理', store: '店铺二维码' };
 function renderAdminPage() {
   $$('.side-nav [data-page]').forEach(button => button.classList.toggle('active', button.dataset.page === state.adminPage));
