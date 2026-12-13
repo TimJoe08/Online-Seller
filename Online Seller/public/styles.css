@@ -742,4 +742,11 @@
   position: relative !important;
   z-index: 2 !important;
 }
-
+.payment-contact-notice {
+  color: #e53935;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  margin: 10px 0;
+  line-height: 1.6;
+}
