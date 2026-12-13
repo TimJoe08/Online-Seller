@@ -83,7 +83,13 @@ const products = state.products.filter(p => {
     return `<article class="product-card" style="--card-index:${index}">
       <div class="product-image ${image ? '' : 'no-image'}">${image ? `<img src="${image}" alt="${escapeHtml(p.name)}" loading="lazy" onerror="this.remove();this.parentElement.classList.add('no-image')">` : ''}<span class="product-emoji">${escapeHtml(p.emoji || '🛍️')}</span>${p.stock < 6 ? '<span class="low-stock">少量现货</span>' : ''}<button class="quick-add" data-add="${p.id}" aria-label="加入购物袋">${quantity ? `${quantity}　+` : '+'}</button></div>
       <div class="product-info"><span class="product-category">${escapeHtml(p.category)}</span><h3>${escapeHtml(p.name)}</h3><p>${escapeHtml(p.description || '一切好物，店主精选')}</p><div class="product-price">
-  <b>${money(p.price)}</b>
+  ${hasCategoryDiscount(p)
+    ? `
+      <s class="original-price">${money(p.price)}</s>
+      <b class="discounted-price">${money(discountedPrice(p))}</b>
+    `
+    : `<b>${money(p.price)}</b>`
+  }
   <span>/ ${escapeHtml(p.unit)}</span>
 </div>
 </div>
