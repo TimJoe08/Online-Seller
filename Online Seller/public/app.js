@@ -266,7 +266,7 @@ function renderCart() {
 
   $('#subtotal').textContent = money(total);
 
-  const deliveryLabel = $('#cart-summary .summary-line.muted span:last-child');
+  const deliveryLabel = $('#cart-delivery-label span:last-child');
   if (deliveryLabel) {
     deliveryLabel.textContent = deliveryFee === 0
       ? '免配送费'
