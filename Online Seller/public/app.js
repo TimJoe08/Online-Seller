@@ -603,6 +603,34 @@ function storeMarkup() {
     <div class="store-settings-grid">
       <section class="admin-card store-profile-card"><span class="eyebrow">STORE PROFILE</span><h2>店铺资料</h2><form id="shop-form" class="shop-settings-form"><label>店铺名称<input name="name" value="${escapeHtml(state.shop.name)}" required maxlength="80"></label><label>店铺介绍<input name="tagline" value="${escapeHtml(state.shop.tagline)}" maxlength="120"></label><label>所在区域<input name="address" value="${escapeHtml(state.shop.address)}" maxlength="120"></label><label>人民币参考汇率（1 RM = 多少 RMB）<input name="exchangeRate" type="number" min="0.000001" step="0.000001" required value="${Number(state.shop.exchangeRate || 1.61)}"></label>
       <div class="category-discounts">
+  <h3>配送费设置</h3>
+  <p>按折扣后的商品金额计算配送费；达到免邮门槛即可免配送费。</p>
+
+  <label>
+    第一档门槛（RM）
+    <input name="deliveryTier1Limit" type="number" min="0" step="0.01"
+      value="${Number(state.shop.deliveryTier1Limit || 0)}">
+  </label>
+
+  <label>
+    第一档配送费（RM）
+    <input name="deliveryTier1Fee" type="number" min="0" step="0.01"
+      value="${Number(state.shop.deliveryTier1Fee || 0)}">
+  </label>
+
+  <label>
+    免邮门槛（RM）
+    <input name="deliveryTier2Limit" type="number" min="0" step="0.01"
+      value="${Number(state.shop.deliveryTier2Limit || 0)}">
+  </label>
+
+  <label>
+    第二档配送费（RM）
+    <input name="deliveryTier2Fee" type="number" min="0" step="0.01"
+      value="${Number(state.shop.deliveryTier2Fee || 0)}">
+  </label>
+</div>
+      <div class="category-discounts">
   <h3>商品分类折扣</h3>
   <p>每个分类可以独立设置折扣，未设置则按原价销售。</p>
 
