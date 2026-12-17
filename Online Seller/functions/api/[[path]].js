@@ -723,8 +723,12 @@ for (const [category, value] of Object.entries(categoryDiscounts)) {
         paymentQr3DataUrl=?,
         paymentQr4DataUrl=?,
         wechatWebhook=?,
-        exchangeRate=?,
-        categoryDiscounts=?
+                exchangeRate=?,
+        categoryDiscounts=?,
+        deliveryTier1Limit=?,
+        deliveryTier1Fee=?,
+        deliveryTier2Limit=?,
+        deliveryTier2Fee=?
       WHERE id=?
     `).bind(
       name,
@@ -736,8 +740,12 @@ for (const [category, value] of Object.entries(categoryDiscounts)) {
       paymentQrFields.paymentQr3DataUrl,
       paymentQrFields.paymentQr4DataUrl,
       webhook,
-      exchangeRate,
+           exchangeRate,
       JSON.stringify(categoryDiscounts),
+      deliveryTier1Limit,
+      deliveryTier1Fee,
+      deliveryTier2Limit,
+      deliveryTier2Fee,
       shop.id
     ).run();
   return json({
