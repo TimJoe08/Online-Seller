@@ -671,6 +671,33 @@ for (const [category, value] of Object.entries(categoryDiscounts)) {
     return fail(`「${category}」分类折扣必须大于 0 且不能超过 1`);
   }
 }
+    // 读取商家配送费设置
+    const deliveryTier1Limit = payload.deliveryTier1Limit !== undefined
+      ? Number(payload.deliveryTier1Limit)
+      : Number(shop.deliveryTier1Limit || 0);
+
+    const deliveryTier1Fee = payload.deliveryTier1Fee !== undefined
+      ? Number(payload.deliveryTier1Fee)
+      : Number(shop.deliveryTier1Fee || 0);
+
+    const deliveryTier2Limit = payload.deliveryTier2Limit !== undefined
+      ? Number(payload.deliveryTier2Limit)
+      : Number(shop.deliveryTier2Limit || 0);
+
+    const deliveryTier2Fee = payload.deliveryTier2Fee !== undefined
+      ? Number(payload.deliveryTier2Fee)
+      : Number(shop.deliveryTier2Fee || 0);
+
+    if (
+      ![deliveryTier1Limit, deliveryTier1Fee, deliveryTier2Limit, deliveryTier2Fee].every(Number.isFinite) ||
+      deliveryTier1Limit < 0 ||
+      deliveryTier1Fee < 0 ||
+      deliveryTier2Limit < 0 ||
+      deliveryTier2Fee < 0 ||
+      (deliveryTier1Limit > 0 && deliveryTier2Limit <= deliveryTier1Limit)
+    ) {
+      return fail('配送费设置无效，请检查金额和免邮门槛');
+    }
     const name = payload.name ? String(payload.name).trim().slice(0, 80) : shop.name;
     const tagline = payload.tagline ? String(payload.tagline).trim().slice(0, 120) : shop.tagline;
     const address = payload.address ? String(payload.address).trim().slice(0, 120) : shop.address;
