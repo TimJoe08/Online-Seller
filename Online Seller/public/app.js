@@ -273,6 +273,19 @@ function renderCart() {
       : money(deliveryFee);
   }
 
+    const freeShippingHint = $('#free-shipping-hint');
+
+  if (freeShippingHint) {
+    const hintText = freeShippingHint.querySelector('span:last-child');
+
+    if (tier2Limit > 0 && total < tier2Limit) {
+      hintText.textContent = `再购买 ${money(tier2Limit - total)} 即可免配送费`;
+    } else if (tier2Limit > 0 && total >= tier2Limit) {
+      hintText.textContent = '已达到免配送费门槛';
+    } else {
+      hintText.textContent = '商家暂未设置免配送门槛';
+    }
+  }
   $('#cart-total').textContent = money(finalTotal);
 }
 
