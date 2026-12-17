@@ -455,8 +455,9 @@ for (const [productId, quantity] of requested) {
           now
         )
     ];
-(orderId, shopId, productId, name, unit, quantity, unitPrice, lineTotal, emoji)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+    statements.push(env.DB.prepare(`INSERT INTO order_items
+      (orderId, shopId, productId, name, unit, quantity, unitPrice, lineTotal, emoji)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`)
     .bind(id, shop.id, item.productId, item.name, item.unit, item.quantity, item.unitPrice, item.lineTotal, item.emoji));
   await env.DB.batch(statements);
   const notification = await sendOrderNotification(shop, order);
