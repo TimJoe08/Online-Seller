@@ -211,6 +211,21 @@ function renderCart() {
     (sum, row) => sum + discountedPrice(row.product) * row.quantity,
     0
   );
+    // 根据折扣后的商品小计计算配送费
+  const tier1Limit = Number(state.shop?.deliveryTier1Limit || 0);
+  const tier1Fee = Number(state.shop?.deliveryTier1Fee || 0);
+  const tier2Limit = Number(state.shop?.deliveryTier2Limit || 0);
+  const tier2Fee = Number(state.shop?.deliveryTier2Fee || 0);
+
+  let deliveryFee = 0;
+
+  if (tier1Limit > 0 && total < tier1Limit) {
+    deliveryFee = tier1Fee;
+  } else if (tier2Limit > 0 && total < tier2Limit) {
+    deliveryFee = tier2Fee;
+  }
+
+  const finalTotal = total + deliveryFee;
 
   $('#cart-count').textContent = count;
   $('#panel-count').textContent = `(${count})`;
@@ -250,7 +265,15 @@ function renderCart() {
   }).join('');
 
   $('#subtotal').textContent = money(total);
-  $('#cart-total').textContent = money(total);
+
+  const deliveryLabel = $('#cart-summary .summary-line.muted span:last-child');
+  if (deliveryLabel) {
+    deliveryLabel.textContent = deliveryFee === 0
+      ? '免配送费'
+      : money(deliveryFee);
+  }
+
+  $('#cart-total').textContent = money(finalTotal);
 }
 
 function addToCart(id, delta = 1) {
@@ -280,6 +303,20 @@ const total = lines.reduce(
   (sum, row) => sum + discountedPrice(row.product) * row.quantity,
   0
 );
+  const tier1Limit = Number(state.shop?.deliveryTier1Limit || 0);
+const tier1Fee = Number(state.shop?.deliveryTier1Fee || 0);
+const tier2Limit = Number(state.shop?.deliveryTier2Limit || 0);
+const tier2Fee = Number(state.shop?.deliveryTier2Fee || 0);
+
+let deliveryFee = 0;
+
+if (tier1Limit > 0 && total < tier1Limit) {
+  deliveryFee = tier1Fee;
+} else if (tier2Limit > 0 && total < tier2Limit) {
+  deliveryFee = tier2Fee;
+}
+
+const finalTotal = total + deliveryFee;
   showModal(`<button class="modal-close" data-close>×</button><span class="eyebrow">A FEW DETAILS</span><h2>填写配送信息</h2><p class="modal-lede">不用注册，留个收货方式就可以。</p><form id="checkout-form" class="checkout-form"><label>收货人<input name="customerName" required maxlength="80" placeholder="怎么称呼你"></label><label>联系电话<input name="phone" required maxlength="40" inputmode="tel" placeholder="方便店主联系你"></label><label>配送地址<textarea name="address" required maxlength="500" rows="3" placeholder="街道、楼栋、门牌号"></textarea></label><p class="customer-data-note">提交订单后，店主会收到订单和配送信息；若店铺已开启微信通知，也会同步发送到商家的企业微信群。</p><div class="checkout-total-row"><span>订单合计</span><b>${money(total)} / RMB${(total * Number(state.shop.exchangeRate || 1.61)).toFixed(2)}</b></div><div class="direct-pay-note"><span>↗</span><span><b>直接向商家付款</b><small>下单后展示商家收款码，不经过平台代收。</small></span></div><button class="primary-button" type="submit">确认订单并查看收款码 <span>→</span></button></form>`);
   $('#checkout-form').addEventListener('submit', submitOrder);
 }
