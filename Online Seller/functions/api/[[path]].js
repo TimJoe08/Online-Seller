@@ -64,6 +64,7 @@ function orderRow(row, items) {
     id: row.id, shopId: row.shopId, customerName: row.customerName,
     phone: row.phone, address: row.address, guest: row.guest,
     subtotal: Number(row.subtotal),
+    deliveryFee: Number(row.deliveryFee || 0),
     total: Number(row.total),
     exchangeRateSnapshot: Number(row.exchangeRateSnapshot || 1.61),
     rmbTotalSnapshot: Number(row.rmbTotalSnapshot || 0),
