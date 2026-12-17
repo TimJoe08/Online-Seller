@@ -366,29 +366,87 @@ for (const [productId, quantity] of requested) {
     emoji: product.emoji
   });
 }
+    
+    // 读取并计算商家设置的配送费
+    const tier1Limit = Number(shop.deliveryTier1Limit || 0);
+    const tier1Fee = Number(shop.deliveryTier1Fee || 0);
+    const tier2Limit = Number(shop.deliveryTier2Limit || 0);
+    const tier2Fee = Number(shop.deliveryTier2Fee || 0);
+
+    if (
+      !Number.isFinite(tier1Limit) ||
+      !Number.isFinite(tier1Fee) ||
+      !Number.isFinite(tier2Limit) ||
+      !Number.isFinite(tier2Fee) ||
+      tier1Limit < 0 ||
+      tier1Fee < 0 ||
+      tier2Limit < 0 ||
+      tier2Fee < 0 ||
+      (tier1Limit > 0 && tier2Limit <= tier1Limit)
+    ) {
+      return fail('配送费设置无效，请联系商家');
+    }
+
+    let deliveryFeeCents = 0;
+
+    if (tier1Limit > 0 && subtotalCents / 100 < tier1Limit) {
+      deliveryFeeCents = cents(tier1Fee);
+    } else if (tier2Limit > 0 && subtotalCents / 100 < tier2Limit) {
+      deliveryFeeCents = cents(tier2Fee);
+    }
+
+    const totalCents = subtotalCents + deliveryFeeCents;
+
     const exchangeRate = Number(shop.exchangeRate || 1.61);
 
-  if (!Number.isFinite(exchangeRate) || exchangeRate <= 0) {
-    return fail('店铺汇率设置无效，请联系商家');
-  }
+    if (!Number.isFinite(exchangeRate) || exchangeRate <= 0) {
+      return fail('店铺汇率设置无效，请联系商家');
+    }
 
-  const rmbTotalSnapshot = Math.round((subtotalCents / 100) * exchangeRate * 100) / 100;
-  const now = isoNow();
-  const id = `LL${Date.now().toString().slice(-8)}${randomHex(2).toUpperCase()}`;
-  const order = {
-    id, shopId: shop.id, customerName, phone, address,
-    guest: `访客-${randomHex(4).toUpperCase()}`,
-    subtotal: subtotalCents / 100,
-    total: subtotalCents / 100,
-    exchangeRateSnapshot: exchangeRate,
-    rmbTotalSnapshot: rmbTotalSnapshot,
-    paymentStatus: 'awaiting_transfer', fulfillmentStatus: 'new', createdAt: now, items
-  };
-  const statements = [env.DB.prepare(`INSERT INTO orders
-  (id, shopId, customerName, phone, address, guest, subtotal, total, exchangeRateSnapshot, rmbTotalSnapshot, paymentStatus, fulfillmentStatus, createdAt)
-  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
-  .bind(id, shop.id, customerName, phone, address, order.guest, order.subtotal, order.total, order.exchangeRateSnapshot, order.rmbTotalSnapshot, order.paymentStatus, order.fulfillmentStatus, now)]; for (const item of items) statements.push(env.DB.prepare(`INSERT INTO order_items
-    (orderId, shopId, productId, name, unit, quantity, unitPrice, lineTotal, emoji)
+    const rmbTotalSnapshot = Math.round((totalCents / 100) * exchangeRate * 100) / 100;
+    const now = isoNow();
+    const id = `LL${Date.now().toString().slice(-8)}${randomHex(2).toUpperCase()}`;
+
+    const order = {
+      id,
+      shopId: shop.id,
+      customerName,
+      phone,
+      address,
+      guest: `访客-${randomHex(4).toUpperCase()}`,
+      subtotal: subtotalCents / 100,
+      deliveryFee: deliveryFeeCents / 100,
+      total: totalCents / 100,
+      exchangeRateSnapshot: exchangeRate,
+      rmbTotalSnapshot,
+      paymentStatus: 'awaiting_transfer',
+      fulfillmentStatus: 'new',
+      createdAt: now,
+      items
+    };
+
+    const statements = [
+      env.DB.prepare(`INSERT INTO orders
+        (id, shopId, customerName, phone, address, guest, subtotal, total, deliveryFee, exchangeRateSnapshot, rmbTotalSnapshot, paymentStatus, fulfillmentStatus, createdAt)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+        .bind(
+          id,
+          shop.id,
+          customerName,
+          phone,
+          address,
+          order.guest,
+          order.subtotal,
+          order.total,
+          order.deliveryFee,
+          order.exchangeRateSnapshot,
+          order.rmbTotalSnapshot,
+          order.paymentStatus,
+          order.fulfillmentStatus,
+          now
+        )
+    ];
+(orderId, shopId, productId, name, unit, quantity, unitPrice, lineTotal, emoji)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`)
     .bind(id, shop.id, item.productId, item.name, item.unit, item.quantity, item.unitPrice, item.lineTotal, item.emoji));
   await env.DB.batch(statements);
