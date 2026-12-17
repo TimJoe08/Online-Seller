@@ -14,6 +14,7 @@ const cents = value => Math.round((Number(value) + Number.EPSILON) * 100);
 const money = value => cents(value) / 100;
 const encodeImagePath = key => key ? `/uploads/${encodeURIComponent(key)}` : '';
 
+
 function publicShop(row) {
   if (!row) return null;
 
@@ -34,13 +35,20 @@ function publicShop(row) {
     merchantName: row.merchantName,
     paymentQrDataUrl: row.paymentQrDataUrl || '',
     paymentQr1DataUrl: row.paymentQr1DataUrl || row.paymentQrDataUrl || '',
-paymentQr2DataUrl: row.paymentQr2DataUrl || '',
-paymentQr3DataUrl: row.paymentQr3DataUrl || '',
-paymentQr4DataUrl: row.paymentQr4DataUrl || '',
+    paymentQr2DataUrl: row.paymentQr2DataUrl || '',
+    paymentQr3DataUrl: row.paymentQr3DataUrl || '',
+    paymentQr4DataUrl: row.paymentQr4DataUrl || '',
     exchangeRate: Number(row.exchangeRate || 1.61),
-    categoryDiscounts
+    categoryDiscounts,
+
+    // 商家配送费设置
+    deliveryTier1Limit: Number(row.deliveryTier1Limit || 0),
+    deliveryTier1Fee: Number(row.deliveryTier1Fee || 0),
+    deliveryTier2Limit: Number(row.deliveryTier2Limit || 0),
+    deliveryTier2Fee: Number(row.deliveryTier2Fee || 0)
   };
 }
+
 function publicProduct(row) {
   return {
     id: row.id, name: row.name, category: row.category, price: Number(row.price),
