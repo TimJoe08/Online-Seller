@@ -750,3 +750,29 @@
   margin: 10px 0;
   line-height: 1.6;
 }
+
+/* 配送费三档设置 */
+.delivery-tier {
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px solid #dce8dc;
+  border-radius: 10px;
+  background: #f8fbf7;
+}
+
+.delivery-tier h4 {
+  margin: 0 0 8px;
+  color: #315c3b;
+}
+
+.delivery-tier p {
+  margin: 0 0 12px;
+  color: #718071;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.delivery-tier label {
+  display: block;
+  margin-top: 10px;
+}
